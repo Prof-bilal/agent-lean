@@ -1,0 +1,12 @@
+{
+  "name": "agent-lean",
+  "interface": { "displayName": "agent-lean" },
+  "plugins": [
+    {
+      "name": "codex-lean",
+      "source": { "source": "local", "path": "./codex-lean" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}
