@@ -20,9 +20,32 @@ To run it as a service, adjust the path in `app-sleep.service` (it expects `~/Do
 systemctl --user enable --now "$PWD/app-sleep.service"
 ```
 
-## Results and limits
+## Results
 
-See [RESULTS.md](RESULTS.md). Gains are modest and shrink when you use the app again. An app waiting on the network can look idle and may respond slowly afterwards.
+![Benchmark: RAM of nine heavy apps, untrimmed vs trimmed](heavy-benchmark.png)
+
+Test on one 7.2 GiB laptop, 3 runs each, each app compared with an untrimmed copy at the same moment:
+
+| App | Untrimmed (MiB) | Saved right after trim | Saved after use |
+|---|---|---|---|
+| VS Code | 815 | 381 (47%) | 362 (44%) |
+| Chromium (test pages) | 650 | 305 (47%) | 288 (44%) |
+| Firefox (test pages) | 805 | 298 (37%) | 288 (36%) |
+| T3 Code | 670 | 297 (44%) | 297 (44%) |
+| Antigravity | 649 | 250 (38%) | 247 (38%) |
+| Claude Desktop | 510 | 228 (45%) | 207 (41%) |
+| Terminal (long scrollback) | 192 | 122 (63%) | 121 (63%) |
+| Claude Code (terminal) | 178 | 49 (28%) | 36 (20%) |
+| Codex (terminal) | 136 | 31 (23%) | 26 (19%) |
+
+Total: 43% right after trim, 41% after use. Details and the earlier tests are in [RESULTS.md](RESULTS.md); the chart is drawn by `heavy_chart.py` from `heavy-results.jsonl`.
+
+## Limits
+
+- Apps were on sign-in screens or empty files, not in real work. Real savings may differ.
+- Ranges are wide for VS Code and Antigravity.
+- Smoothness, battery and the live Hyprland desktop were not tested.
+- An app waiting on the network can look idle and may respond slowly afterwards.
 
 ## License
 
