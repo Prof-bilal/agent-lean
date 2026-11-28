@@ -1,0 +1,270 @@
+[
+ {
+  "app": "nautilus",
+  "arm": "idle",
+  "runs": 4,
+  "drew": 4,
+  "start_MB": 126.3,
+  "start_pss_MB": 126.3,
+  "away_MB": 126.6,
+  "away_avail_gain_MB": 11.0,
+  "back_MB": 138.7,
+  "back_avail_gain_MB": 39.5,
+  "return_stall_ms": 0.0,
+  "return_refaults": 0.0
+ },
+ {
+  "app": "nautilus",
+  "arm": "trim",
+  "runs": 4,
+  "drew": 4,
+  "start_MB": 124.6,
+  "start_pss_MB": 124.6,
+  "away_MB": 78.3,
+  "away_avail_gain_MB": 137.0,
+  "back_MB": 120.4,
+  "back_avail_gain_MB": 83.5,
+  "return_stall_ms": 19.3,
+  "return_refaults": 13826.5
+ },
+ {
+  "app": "nautilus",
+  "arm": "default",
+  "runs": 3,
+  "drew": 3,
+  "start_MB": 128.8,
+  "start_pss_MB": 128.8
+ },
+ {
+  "app": "nautilus",
+  "arm": "cairo renderer",
+  "runs": 3,
+  "drew": 3,
+  "start_MB": 112.1,
+  "start_pss_MB": 112.1
+ },
+ {
+  "app": "nautilus",
+  "arm": "gl renderer",
+  "runs": 3,
+  "drew": 3,
+  "start_MB": 166.7,
+  "start_pss_MB": 166.7
+ },
+ {
+  "app": "nautilus",
+  "arm": "2 malloc arenas",
+  "runs": 3,
+  "drew": 3,
+  "start_MB": 127.4,
+  "start_pss_MB": 127.4
+ },
+ {
+  "app": "omacalc",
+  "arm": "idle",
+  "runs": 4,
+  "drew": 4,
+  "start_MB": 103.4,
+  "start_pss_MB": 103.4,
+  "away_MB": 99.6,
+  "away_avail_gain_MB": -41.5,
+  "back_MB": 103.2,
+  "back_avail_gain_MB": -11.0,
+  "return_stall_ms": 0.0,
+  "return_refaults": 0.0
+ },
+ {
+  "app": "omacalc",
+  "arm": "trim",
+  "runs": 4,
+  "drew": 4,
+  "start_MB": 103.8,
+  "start_pss_MB": 103.8,
+  "away_MB": 55.2,
+  "away_avail_gain_MB": 134.0,
+  "back_MB": 56.5,
+  "back_avail_gain_MB": 108.5,
+  "return_stall_ms": 2.6,
+  "return_refaults": 546.5
+ },
+ {
+  "app": "omacalc",
+  "arm": "default",
+  "runs": 3,
+  "drew": 3,
+  "start_MB": 103.4,
+  "start_pss_MB": 103.4
+ },
+ {
+  "app": "omacalc",
+  "arm": "software renderer",
+  "runs": 3,
+  "drew": 3,
+  "start_MB": 42.6,
+  "start_pss_MB": 42.6
+ },
+ {
+  "app": "omacalc",
+  "arm": "2 malloc arenas",
+  "runs": 3,
+  "drew": 3,
+  "start_MB": 102.4,
+  "start_pss_MB": 102.4
+ },
+ {
+  "app": "omawrite",
+  "arm": "idle",
+  "runs": 4,
+  "drew": 4,
+  "start_MB": 424.9,
+  "start_pss_MB": 424.9,
+  "away_MB": 424.9,
+  "away_avail_gain_MB": 15.0,
+  "back_MB": 430.6,
+  "back_avail_gain_MB": -20.5,
+  "return_stall_ms": 0.0,
+  "return_refaults": 0.0
+ },
+ {
+  "app": "omawrite",
+  "arm": "trim",
+  "runs": 4,
+  "drew": 4,
+  "start_MB": 426.1,
+  "start_pss_MB": 426.1,
+  "away_MB": 304.0,
+  "away_avail_gain_MB": 124.5,
+  "back_MB": 409.2,
+  "back_avail_gain_MB": -16.5,
+  "return_stall_ms": 0.0,
+  "return_refaults": 40753.0
+ },
+ {
+  "app": "omawrite",
+  "arm": "default",
+  "runs": 3,
+  "drew": 3,
+  "start_MB": 423.1,
+  "start_pss_MB": 423.1
+ },
+ {
+  "app": "omawrite",
+  "arm": "software renderer",
+  "runs": 3,
+  "drew": 3,
+  "start_MB": 181.0,
+  "start_pss_MB": 181.0
+ },
+ {
+  "app": "omawrite",
+  "arm": "2 malloc arenas",
+  "runs": 3,
+  "drew": 3,
+  "start_MB": 420.3,
+  "start_pss_MB": 420.3
+ },
+ {
+  "app": "libreoffice",
+  "arm": "idle",
+  "runs": 4,
+  "drew": 4,
+  "start_MB": 363.5,
+  "start_pss_MB": 363.5,
+  "away_MB": 363.3,
+  "away_avail_gain_MB": 109.5,
+  "back_MB": 353.8,
+  "back_avail_gain_MB": 126.0,
+  "return_stall_ms": 0.0,
+  "return_refaults": 59.0
+ },
+ {
+  "app": "libreoffice",
+  "arm": "trim",
+  "runs": 4,
+  "drew": 4,
+  "start_MB": 363.4,
+  "start_pss_MB": 363.4,
+  "away_MB": 168.7,
+  "away_avail_gain_MB": 214.5,
+  "back_MB": 202.1,
+  "back_avail_gain_MB": 213.5,
+  "return_stall_ms": 0.0,
+  "return_refaults": 11898.5
+ },
+ {
+  "app": "libreoffice",
+  "arm": "default",
+  "runs": 3,
+  "drew": 3,
+  "start_MB": 365.0,
+  "start_pss_MB": 365.0
+ },
+ {
+  "app": "libreoffice",
+  "arm": "2 malloc arenas",
+  "runs": 3,
+  "drew": 3,
+  "start_MB": 361.7,
+  "start_pss_MB": 361.7
+ },
+ {
+  "app": "papers",
+  "arm": "idle",
+  "runs": 4,
+  "drew": 4,
+  "start_MB": 78.1,
+  "start_pss_MB": 78.1,
+  "away_MB": 78.0,
+  "away_avail_gain_MB": -150.5,
+  "back_MB": 78.2,
+  "back_avail_gain_MB": -426.0,
+  "return_stall_ms": 0.0,
+  "return_refaults": 0.0
+ },
+ {
+  "app": "papers",
+  "arm": "trim",
+  "runs": 4,
+  "drew": 4,
+  "start_MB": 78.2,
+  "start_pss_MB": 78.2,
+  "away_MB": 50.5,
+  "away_avail_gain_MB": 8.0,
+  "back_MB": 57.2,
+  "back_avail_gain_MB": -161.0,
+  "return_stall_ms": 9.1,
+  "return_refaults": 3428.0
+ },
+ {
+  "app": "papers",
+  "arm": "default",
+  "runs": 3,
+  "drew": 3,
+  "start_MB": 79.2,
+  "start_pss_MB": 79.2
+ },
+ {
+  "app": "papers",
+  "arm": "cairo renderer",
+  "runs": 3,
+  "drew": 3,
+  "start_MB": 64.3,
+  "start_pss_MB": 64.3
+ },
+ {
+  "app": "papers",
+  "arm": "gl renderer",
+  "runs": 3,
+  "drew": 3,
+  "start_MB": 122.4,
+  "start_pss_MB": 122.4
+ },
+ {
+  "app": "papers",
+  "arm": "2 malloc arenas",
+  "runs": 3,
+  "drew": 3,
+  "start_MB": 79.2,
+  "start_pss_MB": 79.2
+ }
+]

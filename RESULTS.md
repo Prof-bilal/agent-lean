@@ -51,3 +51,31 @@ Hyprland failure: with a fake instance ID the tool skipped 10 rounds and exited 
 - Stall time was lower in only 3 of 5 pairs; allocation was faster in 5 of 5, but trim plus allocation (about 12.4 s) is slower than no trim (8.8 s).
 - Reading all six tabs afterwards took 1159 ms against 499 ms.
 - App-group shrinkage is not the gain; use available RAM.
+
+## Native apps, 2026-11-28 (`native_bench.py`, raw rows in `native-results.jsonl`)
+
+Real apps started by the script on an invisible labwc display (GPU in use), not Hyprland. RAM per app, MiB:
+share of resident pages (PSS) plus swapped pages at the zram compression ratio. Medians; trim 4 runs, settings 3 runs.
+
+| App | Start | Saved right after trim | Still saved after ~10 s of keys | Return stall, ms per use window |
+|---|---|---|---|---|
+| Files (nautilus) | 126 | 44 | 4 | 19 |
+| Calculator (omacalc) | 104 | 33 (19..56) | 32 | 3 |
+| Omawrite | 425 | 121 | 16 | 0 |
+| LibreOffice Writer | 364 | 196 (122..250) | 163 | 0 |
+| Papers | 78 | 28 | 22 | 9 |
+| **Total of medians** | **1097** | **422 (38%)** | **237 (22%)** | |
+
+Savings are the median change from each run's start; no-trim runs changed by 0 after waiting in most cases (a few up to 36).
+Available-RAM readings were too noisy (hundreds of MiB) to confirm the smaller apps.
+
+| Launch setting | Start RAM | Saved | CPU in the short use test (one run) |
+|---|---|---|---|
+| omawrite `QT_QUICK_BACKEND=software` | 423 -> 181 | 242 (57%) | 2.23 -> 1.43 s |
+| omacalc `QT_QUICK_BACKEND=software` | 103 -> 43 | 60 (58%) | 0.01 -> 0.01 s |
+| nautilus `GSK_RENDERER=cairo` | 129 -> 112 | 17 (13%) | 0.16 -> 0.85 s |
+| papers `GSK_RENDERER=cairo` | 79 -> 64 | 15 (19%) | not measured |
+| `GSK_RENDERER=gl` | | uses 38..43 more | |
+| `MALLOC_ARENA_MAX=2` | | 0..3, no real effect | |
+
+Not measured: smoothness, animations, battery, behaviour on Hyprland, the combination of a launch setting with trimming.
