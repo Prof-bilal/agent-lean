@@ -1,0 +1,11 @@
+{
+  "name": "agent-lean-cli",
+  "version": "0.1.0",
+  "description": "One command to make your coding agents start MCP servers only when needed.",
+  "bin": { "agent-lean": "bin/agent-lean.js" },
+  "files": ["bin", "src"],
+  "scripts": { "test": "node --test test/*.test.js" },
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/Prof-bilal/agent-lean.git" }
+}
