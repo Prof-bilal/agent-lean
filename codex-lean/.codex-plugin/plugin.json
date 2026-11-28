@@ -1,0 +1,17 @@
+{
+  "name": "codex-lean",
+  "version": "0.2.0",
+  "description": "Saves memory and keeps your machine usable: starts MCP servers only when called and tames busy sessions and heavy commands.",
+  "author": { "name": "Prof-bilal" },
+  "license": "MIT",
+  "repository": "https://github.com/Prof-bilal/codex-lean",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "codex-lean",
+    "shortDescription": "Lower memory use for Codex on Linux",
+    "longDescription": "Starts local MCP servers only when a tool is called, and keeps busy sessions and heavy commands from taking over the machine.",
+    "developerName": "Prof-bilal",
+    "category": "Productivity"
+  }
+}

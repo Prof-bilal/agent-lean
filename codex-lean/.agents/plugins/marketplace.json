@@ -1,0 +1,12 @@
+{
+  "name": "codex-lean",
+  "interface": { "displayName": "codex-lean" },
+  "plugins": [
+    {
+      "name": "codex-lean",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

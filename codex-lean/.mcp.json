@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "lean": { "command": "python3", "args": ["-B", "./gateway.py"], "cwd": ".", "startup_timeout_sec": 30, "tool_timeout_sec": 450 }
+  }
+}
