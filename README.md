@@ -23,3 +23,7 @@ systemctl --user enable --now "$PWD/app-sleep.service"
 ## Results and limits
 
 See [RESULTS.md](RESULTS.md). Gains are modest and shrink when you use the app again. An app waiting on the network can look idle and may respond slowly afterwards.
+
+## License
+
+GPL-3.0-only. See [LICENSE](LICENSE).
