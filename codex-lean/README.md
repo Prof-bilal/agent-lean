@@ -31,10 +31,10 @@ codex plugin remove codex-lean@codex-lean
 
 ## Automatic low priority
 
-From a clone at `~/Documents/codex-lean` (otherwise edit the path in the service file):
+From a clone at `~/Documents/agent-lean/codex-lean` (otherwise edit the path in the service file):
 
 ```bash
-systemctl --user enable --now "$HOME/Documents/codex-lean/codex-auto-low.service"
+systemctl --user enable --now "$HOME/Documents/agent-lean/codex-lean/codex-auto-low.service"
 ```
 
 A session counts as busy when it uses more than 20% of one CPU core. Limits start above 75% machine CPU and end below 40%.
@@ -42,7 +42,7 @@ A session counts as busy when it uses more than 20% of one CPU core. Limits star
 ## lean-safe
 
 ```bash
-~/Documents/codex-lean/bin/lean-safe ./build.sh
+~/Documents/agent-lean/codex-lean/bin/lean-safe ./build.sh
 ```
 
 It limits the command to half the CPU threads, low priority, and slows and swaps it above 45% of RAM. Change with `LEAN_CPUS` or `LEAN_MEM`.
