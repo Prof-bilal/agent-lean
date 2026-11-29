@@ -3,6 +3,18 @@
 Run: `node bench.mjs` (raw rows in `results.jsonl`). Throwaway headless Chromium, 6 tabs of synthetic data,
 about 700 MiB, on a 7.2 GiB laptop with zram. Medians, with min..max where it matters.
 
+**The tables below are from the 2026-11-27 run, whose raw rows are in git history (commit `b2be9be`).**
+`results.jsonl` and `summary.json` now hold a rerun of 2026-11-28, which did not reproduce all of it (medians):
+
+| Rerun, 2026-11-28 | no trim | half trim | full trim |
+|---|---|---|---|
+| Idle: available RAM gained, MiB | 4 | -142 | 276 |
+| Idle: read all of one tab's data, ms | 83 | 103 | 178 |
+| Pressure: time for the other program to get the memory, s | 10.5 | | 12.8 |
+| Pressure: system memory stall, ms | 2973 | | 2790 |
+
+In the rerun, trimming beforehand did **not** make the other program's allocation faster.
+
 ## Idle desktop (6 runs each)
 
 | | no trim | half trim | full trim |
@@ -64,7 +76,7 @@ share of resident pages (PSS) plus swapped pages at the zram compression ratio. 
 | Omawrite | 425 | 121 | 16 | 0 |
 | LibreOffice Writer | 364 | 196 (122..250) | 163 | 0 |
 | Papers | 78 | 28 | 22 | 9 |
-| **Total of medians** | **1097** | **422 (38%)** | **237 (22%)** | |
+| **Total of medians** (unrounded) | **1096** | **421 (38%)** | **235 (21%)** | |
 
 Savings are the median change from each run's start; no-trim runs changed by 0 after waiting in most cases (a few up to 36).
 Available-RAM readings were too noisy (hundreds of MiB) to confirm the smaller apps.
