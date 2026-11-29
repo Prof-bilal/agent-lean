@@ -7,6 +7,7 @@ Save memory in AI coding agents: MCP servers start only when a tool is called. T
 | Part | What it saves memory in | Licence |
 |---|---|---|
 | [claude-lean](claude-lean/), [codex-lean](codex-lean/), `agent-lean-cli` (`bin/`, `src/`) | AI coding agents and their MCP servers | MIT |
+| [browser](browser/): browser-lean (early) | Unused Chromium tabs | MIT |
 | [desktop](desktop/): app-sleep | Idle desktop apps on Hyprland | GPL-3.0-only ([licence](desktop/LICENSE)) |
 
 The root [LICENSE](LICENSE) (MIT) covers everything outside `desktop/`. The rest of this page is about the agent tools; desktop has its [own README](desktop/README.md).

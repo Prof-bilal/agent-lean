@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "browser-lean",
+  "version": "0.1.0",
+  "description": "Puts tabs you are not using to sleep, sooner when the computer is short of memory.",
+  "minimum_chrome_version": "121",
+  "permissions": ["alarms", "storage", "system.memory"],
+  "optional_permissions": ["tabs"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "browser-lean", "default_popup": "popup.html" }
+}

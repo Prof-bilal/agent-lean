@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>browser-lean</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { width: 280px; margin: 12px; font: 14px system-ui, sans-serif; }
+  label { display: block; margin: 12px 0 4px; }
+  input[type=number] { width: 5em; }
+  textarea { width: 100%; box-sizing: border-box; }
+  button { margin-top: 8px; padding: 6px 10px; }
+  p { margin: 10px 0 0; }
+  small { opacity: .75; }
+</style>
+</head>
+<body>
+  <p id="count" role="status"></p>
+  <button id="sleep" type="button">Sleep other tabs</button>
+  <label><input id="paused" type="checkbox"> Pause automatic sleeping</label>
+  <label for="idle">Sleep a tab after this many minutes unused</label>
+  <input id="idle" type="number" min="1" max="1440" step="1">
+  <label for="sites">Never sleep these sites</label>
+  <textarea id="sites" rows="3" placeholder="mail.example.com, github.com"></textarea>
+  <button id="save" type="button">Save</button>
+  <p id="message" role="status"></p>
+  <p><small>A sleeping tab reloads when you open it. Text you typed but did not send can be lost.
+    Playing, pinned and visible tabs stay awake.</small></p>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

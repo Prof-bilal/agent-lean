@@ -1,0 +1,10 @@
+{"arm": "nothing", "run": 0, "tabs": 7, "discarded": 0, "before_mb": 760.1, "after_mb": 757.5, "return_ms": [12, 12, 18]}
+{"arm": "sleep", "run": 0, "tabs": 7, "discarded": 6, "before_mb": 760.9, "after_mb": 328.2, "return_ms": [2935, 1554, 124]}
+{"arm": "sleep", "run": 1, "tabs": 7, "discarded": 6, "before_mb": 764.5, "after_mb": 328.1, "return_ms": [3088, 1497, 124]}
+{"arm": "nothing", "run": 1, "tabs": 7, "discarded": 0, "before_mb": 750.4, "after_mb": 744.4, "return_ms": [11, 12, 12]}
+{"arm": "nothing", "run": 2, "tabs": 7, "discarded": 0, "before_mb": 769.8, "after_mb": 768.6, "return_ms": [11, 11, 11]}
+{"arm": "sleep", "run": 2, "tabs": 7, "discarded": 6, "before_mb": 769.0, "after_mb": 336.1, "return_ms": [2883, 1498, 123]}
+{"arm": "sleep", "run": 3, "tabs": 7, "discarded": 6, "before_mb": 764.5, "after_mb": 328.4, "return_ms": [2889, 1549, 125]}
+{"arm": "nothing", "run": 3, "tabs": 7, "discarded": 0, "before_mb": 755.9, "after_mb": 751.1, "return_ms": [11, 11, 11]}
+{"arm": "nothing", "run": 4, "tabs": 7, "discarded": 0, "before_mb": 729.3, "after_mb": 718.4, "return_ms": [34, 26, 12]}
+{"arm": "sleep", "run": 4, "tabs": 7, "discarded": 6, "before_mb": 739.8, "after_mb": 306.6, "return_ms": [3079, 1616, 118]}

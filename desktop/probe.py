@@ -190,11 +190,13 @@ def chromium(unit, fraction, own, work):
         app.close()
 
 
-def start_chromium(unit, work):
-    """Headless Chromium driven over --remote-debugging-pipe (fd 3 in, fd 4 out, NUL-separated JSON)."""
-    (work / "page.html").write_text(PAGE)
+def launch_chromium(unit, work, extra=()):
+    """Headless Chromium driven over --remote-debugging-pipe (fd 3 in, fd 4 out, NUL-separated JSON).
+
+    Returns (cgroup, call(method, session=None, **params), close).
+    """
     command, env = isolate(work, unit, ["chromium", "--headless=new", "--remote-debugging-pipe",
-                                        "--user-data-dir={home}/data", "--no-first-run", "about:blank"])
+                                        "--user-data-dir={home}/data", "--no-first-run", *extra, "about:blank"])
     read_cmd, send = os.pipe()
     receive, write_reply = os.pipe()
     child = [fcntl.fcntl(fd, fcntl.F_DUPFD, 20) for fd in (read_cmd, write_reply)]  # clear of 3 and 4
@@ -237,6 +239,12 @@ def start_chromium(unit, work):
         replies.close()
         shutil.rmtree(work / "homes" / unit, ignore_errors=True)
 
+    return group, call, close
+
+
+def start_chromium(unit, work):
+    (work / "page.html").write_text(PAGE)
+    group, call, close = launch_chromium(unit, work)
     try:
         tabs = []
         for i in range(TABS):
