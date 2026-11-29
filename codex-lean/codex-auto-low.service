@@ -2,7 +2,7 @@
 Description=codex-lean: lower busy Codex sessions' CPU priority while the machine is busy
 
 [Service]
-ExecStart=/usr/bin/env python3 -B %h/Documents/codex-lean/auto_low.py
+ExecStart=/usr/bin/env python3 -B %h/Documents/agent-lean/codex-lean/auto_low.py
 Restart=on-failure
 
 [Install]

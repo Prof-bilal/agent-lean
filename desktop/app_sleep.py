@@ -184,6 +184,39 @@ def audio_groups():
     return groups
 
 
+def proc_stat(pid):
+    """(parent pid, start time) of a live process, or None."""
+    try:
+        fields = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()
+    except OSError:
+        return None
+    return int(fields[1]), fields[19]
+
+
+def agent_groups(sessions=Path.home() / ".claude/sessions", stat_of=proc_stat, group_of=cgroup_of):
+    """Cgroups to leave alone because a Claude Code session is working: its own and its parents'.
+
+    A working agent can look idle while it waits for the network. Parents count too, because a tool may
+    have moved the session out of the terminal or app that the user sees.
+    """
+    # shortcut: only Claude Code records whether it is busy; other agents rely on the CPU and disk checks.
+    groups = set()
+    for path in sessions.glob("*.json"):
+        try:
+            session = json.loads(path.read_text())
+            pid = int(session["pid"])
+            stat = stat_of(pid)
+            if session["status"] != "busy" or not stat or stat[1] != session["procStart"]:
+                continue
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+        while pid > 1 and stat:
+            groups.add(group_of(pid))
+            pid = stat[0]
+            stat = stat_of(pid)
+    return groups
+
+
 def counters(group):
     """(CPU microseconds, disk bytes) used so far by an app group."""
     d = ROOT / group.lstrip("/")
@@ -268,8 +301,8 @@ def sample(state, now, window=lambda exe: HISTORY):
 
 
 def safe_to_trim(exe, groups):
-    """Fresh check: trims take seconds, so focus or sound may have changed since sampling."""
-    return not find_apps().get(exe, (True,))[0] and not groups & audio_groups()
+    """Fresh check: trims take seconds, so focus, sound or agent work may have changed since sampling."""
+    return not find_apps().get(exe, (True,))[0] and not groups & (audio_groups() | agent_groups())
 
 
 def addresses(groups):
@@ -441,6 +474,16 @@ def selftest():
             assert (ROOT / "g/memory.reclaim").read_text() == "400", "stops after one chunk"
         finally:
             ROOT = saved
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        for pid, status in ((30, "busy"), (40, "idle")):
+            Path(tmp, f"{pid}.json").write_text(json.dumps({"pid": pid, "status": status, "procStart": "7"}))
+        Path(tmp, "broken.json").write_text("{")
+        stats = {30: (20, "7"), 20: (1, "1"), 40: (1, "7")}.get
+        held = agent_groups(Path(tmp), stats, {30: "lean", 20: "terminal", 40: "other"}.get)
+        assert held == {"lean", "terminal"}, "a busy agent protects its group and the app that started it"
+        assert agent_groups(Path(tmp), {30: (20, "8")}.get, str) == set(), "a reused process id does not count"
+
     from types import SimpleNamespace
     global focused_group
     real, seen = focused_group, []

@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -35,7 +36,8 @@ class Child:
         env = {**os.environ, **(entry.get("env") or {})}
         self.proc = subprocess.Popen(
             [entry["command"], *entry.get("args", [])], env=env, text=True,
-            stdin=subprocess.PIPE, stdout=subprocess.PIPE, start_new_session=False)
+            # Its own process group, so stop() also reaches what npx or uvx start. Bad bytes must not end the reader.
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, start_new_session=True, errors="replace")
         self.pending = {}  # request id -> Future, one per call still running
         self.lock = threading.Lock()
         self.next_id = 0
@@ -107,12 +109,19 @@ class Child:
             self.proc.stdin.close()
         except OSError:
             pass
-        self.proc.terminate()
+        self.signal(signal.SIGTERM)
         try:
             self.proc.wait(5)
         except subprocess.TimeoutExpired:
-            self.proc.kill()
-            self.proc.wait()
+            pass
+        self.signal(signal.SIGKILL)  # anything in the group that ignored the polite request
+        self.proc.wait()
+
+    def signal(self, number):
+        try:
+            os.killpg(self.proc.pid, number)
+        except ProcessLookupError:
+            pass
 
 
 def should_stop(child, now):
@@ -130,6 +139,7 @@ def load_json(path, default):
 
 def write_json(path, data):
     """Atomic write that keeps the file private: entries may hold API keys."""
+    path = path.resolve()  # replace the file a symlink points to, not the link
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     fd, temp = tempfile.mkstemp(dir=path.parent)
     with os.fdopen(fd, "w") as f:
@@ -250,6 +260,7 @@ def serve():
             gateway.reap()
 
     threading.Thread(target=reaper, daemon=True).start()
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))  # so the finally below still stops the servers
     try:
         # shortcut: cancel notifications are ignored, so a cancelled call finishes in the background.
         for line in sys.stdin:
@@ -307,8 +318,12 @@ def restore_servers():
     backup = CLAUDE_JSON.with_name(f".claude.json.before-restore-{int(time.time())}")
     shutil.copy2(CLAUDE_JSON, backup)
     write_json(CLAUDE_JSON, config)  # first, so a failure never loses an entry
+    # A running Claude Code can overwrite .claude.json afterwards, so keep a copy of what was in the registry.
+    if restored:
+        write_json(REGISTRY.with_name(f"{REGISTRY.name}.before-restore-{int(time.time())}"), registry)
     write_json(REGISTRY, kept)
-    print(f"restored: {', '.join(restored) or 'nothing'}\nbackup: {backup}")
+    print(f"restored: {', '.join(restored) or 'nothing'}\nbackup: {backup}\n"
+          "Quit other Claude Code sessions, then check the servers are still listed.")
 
 
 def refresh():
@@ -326,14 +341,28 @@ def refresh():
 
 
 FAKE_SERVER = """
-import json, os, sys
+import json, os, subprocess, sys
+helper = subprocess.Popen(["sleep", "60"], stdout=subprocess.DEVNULL)  # like the process npx or uvx leaves behind
+sys.stdout.buffer.write(b"\\xff not utf-8\\n")
+sys.stdout.flush()
 for line in sys.stdin:
     m = json.loads(line)
     if "id" not in m: continue
     r = {"tools": [{"name": "pid", "inputSchema": {"type": "object"}}]} if m["method"] == "tools/list" \\
-        else {"content": [{"type": "text", "text": str(os.getpid())}]}
+        else {"content": [{"type": "text", "text": f"{os.getpid()} {helper.pid}"}]}
     print(json.dumps({"jsonrpc": "2.0", "id": m["id"], "result": r}), flush=True)
 """
+
+
+def exited(pid):
+    for _ in range(50):
+        try:
+            if Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[0] == "Z":
+                return True
+        except OSError:
+            return True
+        time.sleep(0.1)
+    return False
 
 
 def selftest():
@@ -357,6 +386,8 @@ def selftest():
             assert should_stop(child, now), "idle long enough"
             gateway.reap()
             assert child.proc.poll() is not None and not gateway.children
+            helper = int(first["content"][0]["text"].split()[1])
+            assert exited(helper), "stopping a server must stop what it started"
             assert gateway.call({"name": "fake__pid", "arguments": {}}) != first, "should restart"
         finally:
             gateway.close()
@@ -370,6 +401,12 @@ def selftest():
         restore_servers()
         assert json.loads(CLAUDE_JSON.read_text()) == original, "restore must undo import"
         assert load_json(REGISTRY, {}) == {}
+        kept = list(REGISTRY.parent.glob("servers.json.before-restore-*"))
+        assert kept and set(json.loads(kept[0].read_text())) == {"a", "b"}, "the registry must stay recoverable"
+        link = Path(folder, "linked.json")
+        link.symlink_to(CLAUDE_JSON)
+        write_json(link, {"x": 1})
+        assert link.is_symlink() and json.loads(CLAUDE_JSON.read_text()) == {"x": 1}
     print("ok")
 
 

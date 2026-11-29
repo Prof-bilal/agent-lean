@@ -28,6 +28,25 @@ def set_memory(pid, value):
                        check=True, stdout=subprocess.DEVNULL, timeout=10)
 
 
+def capped(memory_high):
+    """Scopes still holding a memory cap, from {scope: memory.high}. The manual low command sets none."""
+    return sorted(unit for unit, value in memory_high.items() if value.strip() != "max")
+
+
+def restore_leftovers():
+    """Undo caps left by an earlier run of this service, which only remembered them in memory."""
+    root = Path(f"/sys/fs/cgroup/user.slice/user-{os.getuid()}.slice/user@{os.getuid()}.service")
+    found = {}
+    for path in root.rglob("codex-lean-low-*.scope"):
+        try:
+            found[path.name] = (path / "memory.high").read_text()
+        except OSError:
+            continue
+    for unit in capped(found):
+        subprocess.run(["systemctl", "--user", "set-property", "--runtime", unit, f"CPUWeight={NORMAL}",
+                        "MemoryHigh=infinity"], stdout=subprocess.DEVNULL, timeout=10)
+
+
 def codex_roots():
     """Codex processes that no other Codex process started."""
     roots = set()
@@ -82,6 +101,7 @@ def decide(busy, lowered, load):
 
 
 def run():
+    restore_leftovers()
     lowered = set()
     while True:
         load, busy = sample()
@@ -109,6 +129,7 @@ def selftest():
     assert decide(set(), {1}, 0.2) == (set(), {1}), "quiet machine restores"
     assert decide({2}, {1}, 0.6) == ({2}, set()), "a new busy session joins while still busy"
     assert cpu_ticks(os.getpid()) >= 0 and 0 not in codex_roots()
+    assert capped({"a": "max", "b": "3000"}) == ["b"], "only sessions this service capped are restored"
     print("ok")
 
 

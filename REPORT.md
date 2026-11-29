@@ -32,6 +32,7 @@ Idle-stop for Codex is intentionally not included. Codex's app server unloads id
 
 ## Not measured
 
-- **Tokens.** No token counts were taken. The earlier research estimated token costs from schemas and config, not from usage logs.
+- **`lean-safe` trade-off.** In the load test the heavy job ran at 58% of its normal speed under `lean-safe`.
+- **Tokens.** No token results are published. The earlier research estimated token costs from schemas and config, not from usage logs.
 - **Real long sessions.** Benchmarks use synthetic servers and CPU load, not a full day of work.
 - **Other operating systems.** Only Linux.

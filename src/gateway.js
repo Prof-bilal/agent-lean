@@ -45,6 +45,7 @@ class Child {
       env: { ...process.env, ...(entry.env || {}) },
       cwd: entry.cwd,
       stdio: ['pipe', 'pipe', 'inherit'],
+      detached: true, // its own process group, so stop() also reaches what npx or uvx start
     });
     this.exited = new Promise((done) => {
       const end = (reason) => {
@@ -124,13 +125,22 @@ class Child {
     return tools;
   }
 
+  signal(name) {
+    if (!this.proc.pid) return; // never started
+    try {
+      process.kill(-this.proc.pid, name);
+    } catch (error) {
+      if (error.code !== 'ESRCH') throw error;
+    }
+  }
+
   async stop() {
-    if (this.dead) return;
     this.proc.stdin.end();
-    this.proc.kill('SIGTERM');
-    const timer = setTimeout(() => this.proc.kill('SIGKILL'), 5000);
+    this.signal('SIGTERM');
+    const timer = setTimeout(() => this.signal('SIGKILL'), 5000);
     await this.exited;
     clearTimeout(timer);
+    this.signal('SIGKILL'); // anything in the group that ignored the polite request
   }
 }
 

@@ -1,0 +1,27 @@
+name: test
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm test
+        timeout-minutes: 5
+      # low.py --selftest moves processes with the user's systemd, which the runner does not offer.
+      - name: Python self-tests
+        timeout-minutes: 5
+        run: |
+          for file in claude-lean/{gateway,auto_low,sleep_idle}.py codex-lean/{gateway,auto_low}.py; do
+            python3 -B "$file" --selftest
+          done
+          cd desktop
+          for file in app_sleep probe adaptive_bench; do
+            python3 -B "$file.py" --selftest
+          done

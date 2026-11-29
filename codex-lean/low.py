@@ -50,7 +50,16 @@ def tree(root):
     pids = [root]
     for pid in pids:
         pids += children.get(pid, [])
-    return [p for p in pids if proc_stat(p)]
+    # A child in another cgroup was put there on purpose (its own app scope or service): leave it there.
+    home = cgroup(root)
+    return [p for p in pids if proc_stat(p) and cgroup(p) == home]
+
+
+def cgroup(pid):
+    try:
+        return Path(f"/proc/{pid}/cgroup").read_text()
+    except OSError:
+        return None
 
 
 def set_weight(root, weight):
@@ -78,7 +87,11 @@ def set_weight(root, weight):
 
 
 def selftest():
-    process = subprocess.Popen(["sh", "-c", "sleep 30 & wait"])
+    # The second child lives in a scope of its own, like an app the agent launched.
+    other = f"lean-selftest-{os.getpid()}-{Path(__file__).parent.name}"
+    process = subprocess.Popen(["sh", "-c", f"sleep 30 & systemd-run --user --scope --quiet --collect "
+                                f"--unit={other} sleep 30 & wait"])
+    outside = []
     try:
         def weight():
             group = Path(f"/proc/{process.pid}/cgroup").read_text().strip().split(":", 2)[2]
@@ -95,17 +108,20 @@ def selftest():
                 time.sleep(0.1)
             raise AssertionError(f"weight never became {value}: {weight()}")
 
-        time.sleep(0.2)
+        time.sleep(1)
+        outside = [int(d.name) for d in Path("/proc").glob("[0-9]*")
+                   if (proc_stat(d.name) or (0,))[0] == process.pid and f"{other}.scope" in (cgroup(d.name) or "")]
         pids = tree(process.pid)
-        assert len(pids) == 2
+        assert len(outside) == 1 and len(pids) == 2 and outside[0] not in pids, (outside, pids)
         set_weight(process.pid, LOW)
         assert weight()[0].endswith(f"codex-lean-low-{process.pid}.scope"), "callers need the move done on return"
         wait_for(str(LOW))
         assert len({Path(f"/proc/{p}/cgroup").read_text() for p in pids}) == 1, "children must move too"
         set_weight(process.pid, NORMAL)
         wait_for(str(NORMAL))
+        assert f"{other}.scope" in Path(f"/proc/{outside[0]}/cgroup").read_text(), "must stay in its own scope"
     finally:
-        for pid in reversed(tree(process.pid)):
+        for pid in [*outside, *reversed(tree(process.pid))]:
             os.kill(pid, 9)
         process.wait()
     print("ok")

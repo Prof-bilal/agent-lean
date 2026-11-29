@@ -67,10 +67,10 @@ One machine (12 threads, 7.2 GB RAM), medians of 3 runs. Yours will differ.
 
 | What | Without lean | With lean |
 |---|---|---|
-| Memory for 3 MCP servers, per chat, nothing called yet | 346 MB | 38 MB |
-| Fixed 4-process task while the CPU is fully loaded (0.46 s when idle) | 1.11 s | 0.69 s (`lean-safe`) |
-| Speed of that heavy load | 100% | 59% (`lean-safe`) |
-| First use of a server | already running | 1.4–2.8 s to start |
+| Memory for 3 MCP servers, per chat, nothing called yet | 350 MB | 37 MB |
+| Fixed 4-process task while the CPU is fully loaded (0.44 s when idle) | 1.06 s | 0.65 s (`lean-safe`) |
+| Speed of that heavy load | 100% | 58% (`lean-safe` leaves cores free, so the heavy job itself runs slower) |
+| First use of a server | already running | 1.2–1.7 s to start and list its tools |
 
 Stopping one real idle chat freed 312 MB (observed once). The CPU load is synthetic, and the memory limit of `lean-safe` is not benchmarked. To measure your own machine (keeps every core busy for about a minute):
 

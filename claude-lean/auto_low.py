@@ -14,6 +14,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from low import LOW, NORMAL, set_weight  # noqa: E402
+from sleep_idle import proc_stat  # noqa: E402
 
 HIGH, LOW_MARK = 0.75, 0.40  # lower above 75% CPU, restore below 40% (hysteresis avoids flapping)
 SAMPLE_SECONDS = 3
@@ -48,12 +49,38 @@ def decide(busy, lowered, load):
     return set(), set()
 
 
+def is_busy(session):
+    """A busy desktop chat whose process id still belongs to it."""
+    stat = proc_stat(session["pid"])
+    return (session.get("status") == "busy" and session.get("entrypoint") == "claude-desktop"
+            and stat is not None and stat[1] == session.get("procStart"))
+
+
+def capped(memory_high):
+    """Scopes still holding a memory cap, from {scope: memory.high}. /lean:low sets none."""
+    return sorted(unit for unit, value in memory_high.items() if value.strip() != "max")
+
+
+def restore_leftovers():
+    """Undo caps left by an earlier run of this service, which only remembered them in memory."""
+    root = Path(f"/sys/fs/cgroup/user.slice/user-{os.getuid()}.slice/user@{os.getuid()}.service")
+    found = {}
+    for path in root.rglob("lean-low-*.scope"):
+        try:
+            found[path.name] = (path / "memory.high").read_text()
+        except OSError:
+            continue
+    for unit in capped(found):
+        subprocess.run(["systemctl", "--user", "set-property", "--runtime", unit, f"CPUWeight={NORMAL}",
+                        "MemoryHigh=infinity"], stdout=subprocess.DEVNULL, timeout=10)
+
+
 def busy_chats():
     chats = set()
     for f in (Path.home() / ".claude" / "sessions").glob("*.json"):
         try:
             d = json.loads(f.read_text())
-            if d.get("status") == "busy" and d.get("entrypoint") == "claude-desktop" and os.path.exists(f"/proc/{d['pid']}"):
+            if is_busy(d):
                 chats.add(int(d["pid"]))
         except (OSError, ValueError, KeyError):
             continue
@@ -61,6 +88,7 @@ def busy_chats():
 
 
 def run():
+    restore_leftovers()
     lowered = set()
     while True:
         load = cpu_busy_fraction()
@@ -89,6 +117,10 @@ def selftest():
     assert decide({1}, set(), 0.5) == (set(), set()), "moderate load changes nothing"
     assert decide(set(), {1}, 0.2) == (set(), {1}), "quiet machine restores"
     assert decide(set(), {1}, 0.6) == (set(), set()), "between thresholds keeps the lowered state"
+    me = {"status": "busy", "entrypoint": "claude-desktop", "pid": os.getpid()}
+    assert is_busy({**me, "procStart": proc_stat(os.getpid())[1]})
+    assert not is_busy({**me, "procStart": "0"}), "a reused process id is another process"
+    assert capped({"a": "max", "b": "3000"}) == ["b"], "only chats this service capped are restored"
     print("ok")
 
 

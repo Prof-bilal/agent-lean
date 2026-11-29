@@ -2,7 +2,7 @@
 
 Trims the memory of apps you are not using, without closing or freezing them. For Hyprland (tested on Omarchy), cgroups v2 and zram. Early version, tested on one 7.2 GiB machine.
 
-An app is trimmed (`memory.reclaim`) once it has had no focus for 5 minutes, plays and records no sound, stays under 5% CPU and 512 KiB/s disk, and uses at least 200 MiB. Visible but unfocused windows count too.
+An app is trimmed (`memory.reclaim`) once it has had no focus for 5 minutes, plays and records no sound, holds no busy Claude Code session, stays under 5% CPU and 512 KiB/s disk, and uses at least 200 MiB. Visible but unfocused windows count too.
 
 ## Use
 

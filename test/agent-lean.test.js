@@ -18,15 +18,24 @@ const { AGENTS } = require('../src/agents');
 const { install, uninstall, isInstalled, asServer, gatewayCopy } = require('../src/configure');
 
 const FAKE = `
+const helper = require('child_process').spawn('sleep', ['60'], { stdio: 'ignore' }); // like what npx leaves behind
 require('readline').createInterface({ input: process.stdin }).on('line', (line) => {
   const m = JSON.parse(line);
   if (m.id === undefined) return;
   const result = m.method === 'tools/list' ? { tools: [{ name: 'pid', inputSchema: { type: 'object' } }] }
-    : { content: [{ type: 'text', text: String(process.pid) }] };
+    : { content: [{ type: 'text', text: process.pid + ' ' + helper.pid }] };
   console.log(JSON.stringify({ jsonrpc: '2.0', id: m.id, result }));
 });`;
 const fake = { command: process.execPath, args: ['-e', FAKE] };
 const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
+
+const alive = (pid) => {
+  try {
+    return !fs.readFileSync(`/proc/${pid}/stat`, 'utf8').includes(') Z ');
+  } catch {
+    return false;
+  }
+};
 
 test.after(() => fs.rmSync(home, { recursive: true, force: true }));
 
@@ -48,6 +57,9 @@ test('gateway: lazy start, reuse, idle stop, restart', async () => {
     child.pending.clear();
     await gateway.reap();
     assert.ok(child.dead && gateway.children.size === 0);
+    const helper = Number(first.content[0].text.split(' ')[1]);
+    await new Promise((done) => setTimeout(done, 300));
+    assert.ok(!alive(helper), 'stopping a server must stop what it started');
     assert.notDeepStrictEqual(await call(), first, 'should restart');
     await assert.rejects(gateway.call({ name: 'nope__x' }), /unknown server/);
   } finally {
@@ -90,9 +102,12 @@ for (const agent of AGENTS.filter((a) => a.kind === 'json')) {
     const lines = readline.createInterface({ input: proc.stdout });
     proc.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'fake__pid', arguments: {} } }) + '\n');
     const reply = await new Promise((done) => lines.once('line', (line) => done(JSON.parse(line))));
-    assert.match(reply.result.content[0].text, /^\d+$/);
+    assert.match(reply.result.content[0].text, /^\d+ \d+$/);
     proc.stdin.end();
     await new Promise((done) => proc.on('close', done));
+    const helper = Number(reply.result.content[0].text.split(' ')[1]);
+    await new Promise((done) => setTimeout(done, 300));
+    assert.ok(!alive(helper), 'closing the agent must stop everything the server started');
 
     uninstall(agent);
     assert.ok(!isInstalled(agent));

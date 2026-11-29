@@ -12,6 +12,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -40,7 +41,8 @@ class Child:
         env = {**os.environ, **(entry.get("env") or {})}
         self.proc = subprocess.Popen(
             [entry["command"], *entry.get("args", [])], env=env, cwd=entry.get("cwd"), text=True,
-            stdin=subprocess.PIPE, stdout=subprocess.PIPE, start_new_session=False)
+            # Its own process group, so stop() also reaches what npx or uvx start. Bad bytes must not end the reader.
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, start_new_session=True, errors="replace")
         self.pending = {}  # request id -> Future, one per call still running
         self.lock = threading.Lock()
         self.next_id = 0
@@ -112,12 +114,19 @@ class Child:
             self.proc.stdin.close()
         except OSError:
             pass
-        self.proc.terminate()
+        self.signal(signal.SIGTERM)
         try:
             self.proc.wait(5)
         except subprocess.TimeoutExpired:
-            self.proc.kill()
-            self.proc.wait()
+            pass
+        self.signal(signal.SIGKILL)  # anything in the group that ignored the polite request
+        self.proc.wait()
+
+    def signal(self, number):
+        try:
+            os.killpg(self.proc.pid, number)
+        except ProcessLookupError:
+            pass
 
 
 def should_stop(child, now):
@@ -255,6 +264,7 @@ def serve():
             gateway.reap()
 
     threading.Thread(target=reaper, daemon=True).start()
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))  # so the finally below still stops the servers
     try:
         # shortcut: cancel notifications are ignored, so a cancelled call finishes in the background.
         for line in sys.stdin:
@@ -290,7 +300,9 @@ def import_servers():
         if name == "lean" or "command" not in entry or "enabled" in entry:
             continue  # the gateway itself, HTTP servers, and anything already switched on or off by hand
         header = re.compile(rf'^\[mcp_servers\.(?:{re.escape(name)}|"{re.escape(name)}")\][ \t]*(?:#.*)?\n', re.M)
-        if set(entry) - MOVABLE or "__" in name or not header.search(text):
+        # Codex would no longer apply a server's per-tool rules behind the gateway, so keep stricter ones direct.
+        guarded = any(rule != {"approval_mode": "approve"} for rule in entry.get("tools", {}).values())
+        if set(entry) - MOVABLE or guarded or "__" in name or not header.search(text):
             print(f"left in place: {name} (uses settings the gateway cannot carry)")
             continue
         registry[name] = {k: entry[k] for k in ("command", "args", "env", "cwd") if k in entry}
@@ -334,14 +346,28 @@ def refresh():
 
 
 FAKE_SERVER = """
-import json, os, sys
+import json, os, subprocess, sys
+helper = subprocess.Popen(["sleep", "60"], stdout=subprocess.DEVNULL)  # like the process npx or uvx leaves behind
+sys.stdout.buffer.write(b"\\xff not utf-8\\n")
+sys.stdout.flush()
 for line in sys.stdin:
     m = json.loads(line)
     if "id" not in m: continue
     r = {"tools": [{"name": "pid", "inputSchema": {"type": "object"}}]} if m["method"] == "tools/list" \\
-        else {"content": [{"type": "text", "text": str(os.getpid())}]}
+        else {"content": [{"type": "text", "text": f"{os.getpid()} {helper.pid}"}]}
     print(json.dumps({"jsonrpc": "2.0", "id": m["id"], "result": r}), flush=True)
 """
+
+
+def exited(pid):
+    for _ in range(50):
+        try:
+            if Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[0] == "Z":
+                return True
+        except OSError:
+            return True
+        time.sleep(0.1)
+    return False
 
 
 def selftest():
@@ -365,18 +391,22 @@ def selftest():
             assert should_stop(child, now), "idle long enough"
             gateway.reap()
             assert child.proc.poll() is not None and not gateway.children
+            helper = int(first["content"][0]["text"].split()[1])
+            assert exited(helper), "stopping a server must stop what it started"
             assert gateway.call({"name": "fake__pid", "arguments": {}}) != first, "should restart"
         finally:
             gateway.close()
         CONFIG, REGISTRY = Path(folder, "config.toml"), Path(folder, "new", "servers.json")
         original = ('model = "m"\n[mcp_servers.a]\ncommand = "a"\nargs = ["x"]\n[mcp_servers.a.tools.t]\napproval_mode = "approve"\n'
                     '[mcp_servers.web]\nurl = "u"\n[mcp_servers.off]\ncommand = "o"\nenabled = false\n'
-                    '[mcp_servers.special]\ncommand = "s"\nenv_vars = ["K"]\n[mcp_servers."b"] # note\ncommand = "b"\n')
+                    '[mcp_servers.special]\ncommand = "s"\nenv_vars = ["K"]\n[mcp_servers."b"] # note\ncommand = "b"\n'
+                    '[mcp_servers.guarded]\ncommand = "g"\n[mcp_servers.guarded.tools.t]\napproval_mode = "prompt"\n')
         CONFIG.write_text(original)
         import_servers()
         servers = tomllib.loads(CONFIG.read_text())["mcp_servers"]
         assert servers["a"]["enabled"] is False and servers["b"]["enabled"] is False
         assert "enabled" not in servers["special"] and set(load_json(REGISTRY, {})) == {"a", "b"}
+        assert "enabled" not in servers["guarded"], "a stricter per-tool setting must keep applying"
         restore_servers()
         assert CONFIG.read_text() == original, "restore must undo import"
         assert load_json(REGISTRY, {}) == {}
