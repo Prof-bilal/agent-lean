@@ -20,6 +20,38 @@ To run it as a service, adjust the path in `app-sleep.service` (it expects `~/Do
 systemctl --user enable --now "$PWD/app-sleep.service"
 ```
 
+## Adaptive mode (opt-in, experimental)
+
+In a short [benchmark](docs/adaptive-sleep-benchmarks.md) on test apps it trimmed 60% less and spent far less total time on returns, but kept fewer of the savings and missed 5 of its pass criteria, so it is off by default.
+
+app-sleep records what each return to a trimmed app cost (`~/.local/state/app-sleep/episodes.jsonl`) and can learn a longer idle limit for apps that are expensive to come back to. Off by default; without it, the rule above is unchanged. Design: [docs](docs/adaptive-sleep-architecture.md).
+
+```bash
+python3 probe.py --calibrate
+```
+
+```bash
+python3 app_sleep.py --live --shadow
+```
+
+The first measures this machine's cost per page (about 25 minutes, throwaway apps only). `--shadow` computes thresholds without applying them, and leaves some trims out as a baseline. To apply them, set `adaptive = true` in `~/.config/app-sleep/config.toml`:
+
+```toml
+adaptive = false        # true: learned idle limits, 300 to 3600 s
+holdout_every = 5       # every 5th eligible time is left untrimmed as a baseline; 0 turns this off
+min_idle_s = 300        # 150 to 300: how early a cheap app may be trimmed
+chunk_mb = 0            # above 0: reclaim in steps and stop when you return
+reclaim_fraction = 1.0  # share of the app's memory asked back, 0.1 to 1
+
+[apps."firefox"]
+never = true
+
+[apps."code"]
+idle_s = 900            # fixed limit, never adapted
+```
+
+`python3 app_sleep.py --status` shows what was learned; `--replay episodes.jsonl` reruns the rules over a log. Delete `state.json` to start over. Restart the service after calibrating.
+
 ## Results
 
 ![Benchmark: RAM of nine heavy apps, untrimmed vs trimmed](heavy-benchmark.png)
