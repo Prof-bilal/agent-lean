@@ -1,0 +1,72 @@
+{
+  "agent": "claude",
+  "task": "survey",
+  "run": 1,
+  "exit": 0,
+  "seconds": 12.5,
+  "peak_mb": 603.4,
+  "median_mb": 582.2,
+  "mb_minutes": 93.3,
+  "samples": [
+    {
+      "t": 0.0,
+      "pss_mb": 0.3,
+      "procs": 1
+    },
+    {
+      "t": 1.1,
+      "pss_mb": 166.4,
+      "procs": 1
+    },
+    {
+      "t": 2.1,
+      "pss_mb": 442.2,
+      "procs": 4
+    },
+    {
+      "t": 3.1,
+      "pss_mb": 572.4,
+      "procs": 4
+    },
+    {
+      "t": 4.2,
+      "pss_mb": 582.7,
+      "procs": 4
+    },
+    {
+      "t": 5.2,
+      "pss_mb": 581.8,
+      "procs": 4
+    },
+    {
+      "t": 6.3,
+      "pss_mb": 595.3,
+      "procs": 4
+    },
+    {
+      "t": 7.3,
+      "pss_mb": 594.6,
+      "procs": 4
+    },
+    {
+      "t": 8.4,
+      "pss_mb": 594.5,
+      "procs": 4
+    },
+    {
+      "t": 9.4,
+      "pss_mb": 599.9,
+      "procs": 4
+    },
+    {
+      "t": 10.5,
+      "pss_mb": 603.4,
+      "procs": 4
+    },
+    {
+      "t": 11.5,
+      "pss_mb": 267.1,
+      "procs": 1
+    }
+  ]
+}

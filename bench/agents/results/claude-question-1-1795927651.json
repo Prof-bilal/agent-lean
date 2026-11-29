@@ -1,0 +1,42 @@
+{
+  "agent": "claude",
+  "task": "question",
+  "run": 1,
+  "exit": 1,
+  "seconds": 6.2,
+  "peak_mb": 302.5,
+  "median_mb": 250.1,
+  "mb_minutes": 20.1,
+  "samples": [
+    {
+      "t": 0.0,
+      "pss_mb": 0.0,
+      "procs": 1
+    },
+    {
+      "t": 1.0,
+      "pss_mb": 105.3,
+      "procs": 1
+    },
+    {
+      "t": 2.1,
+      "pss_mb": 204.9,
+      "procs": 1
+    },
+    {
+      "t": 3.1,
+      "pss_mb": 302.5,
+      "procs": 4
+    },
+    {
+      "t": 4.1,
+      "pss_mb": 295.3,
+      "procs": 3
+    },
+    {
+      "t": 5.2,
+      "pss_mb": 296.9,
+      "procs": 1
+    }
+  ]
+}
