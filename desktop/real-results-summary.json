@@ -1,0 +1,112 @@
+{
+ "chromium": {
+  "untrimmed_mb": 745,
+  "after_trim_mb": 393,
+  "saved_mb": 337,
+  "saved_pct": 46,
+  "back_untrimmed_mb": 728,
+  "back_trimmed_mb": 403,
+  "return_stall_untrimmed_ms": 0,
+  "return_stall_trimmed_ms": 0,
+  "runs": "2/2"
+ },
+ "firefox": {
+  "untrimmed_mb": 1280,
+  "after_trim_mb": 514,
+  "saved_mb": 728,
+  "saved_pct": 59,
+  "back_untrimmed_mb": 1244,
+  "back_trimmed_mb": 573,
+  "return_stall_untrimmed_ms": 0,
+  "return_stall_trimmed_ms": 1,
+  "runs": "2/2"
+ },
+ "vscode": {
+  "untrimmed_mb": 893,
+  "after_trim_mb": 343,
+  "saved_mb": 546,
+  "saved_pct": 61,
+  "back_untrimmed_mb": 887,
+  "back_trimmed_mb": 371,
+  "return_stall_untrimmed_ms": 0,
+  "return_stall_trimmed_ms": 1,
+  "runs": "2/2"
+ },
+ "antigravity": {
+  "untrimmed_mb": 641,
+  "after_trim_mb": 310,
+  "saved_mb": 331,
+  "saved_pct": 52,
+  "back_untrimmed_mb": 640,
+  "back_trimmed_mb": 326,
+  "return_stall_untrimmed_ms": 0,
+  "return_stall_trimmed_ms": 4,
+  "runs": "2/2"
+ },
+ "claude-desktop": {
+  "untrimmed_mb": 491,
+  "after_trim_mb": 243,
+  "saved_mb": 244,
+  "saved_pct": 50,
+  "back_untrimmed_mb": 488,
+  "back_trimmed_mb": 260,
+  "return_stall_untrimmed_ms": 0,
+  "return_stall_trimmed_ms": 0,
+  "runs": "2/2"
+ },
+ "t3code": {
+  "untrimmed_mb": 648,
+  "after_trim_mb": 315,
+  "saved_mb": 331,
+  "saved_pct": 51,
+  "back_untrimmed_mb": 647,
+  "back_trimmed_mb": 342,
+  "return_stall_untrimmed_ms": 0,
+  "return_stall_trimmed_ms": 1,
+  "runs": "2/2"
+ },
+ "libreoffice": {
+  "untrimmed_mb": 268,
+  "after_trim_mb": 105,
+  "saved_mb": 163,
+  "saved_pct": 61,
+  "back_untrimmed_mb": 273,
+  "back_trimmed_mb": 107,
+  "return_stall_untrimmed_ms": 0,
+  "return_stall_trimmed_ms": 20,
+  "runs": "2/2"
+ },
+ "nautilus": {
+  "untrimmed_mb": 105,
+  "after_trim_mb": 49,
+  "saved_mb": 57,
+  "saved_pct": 54,
+  "back_untrimmed_mb": 105,
+  "back_trimmed_mb": 61,
+  "return_stall_untrimmed_ms": 0,
+  "return_stall_trimmed_ms": 0,
+  "runs": "2/2"
+ },
+ "omawrite": {
+  "untrimmed_mb": 156,
+  "after_trim_mb": 123,
+  "saved_mb": 33,
+  "saved_pct": 21,
+  "back_untrimmed_mb": 157,
+  "back_trimmed_mb": 141,
+  "return_stall_untrimmed_ms": 0,
+  "return_stall_trimmed_ms": 0,
+  "runs": "2/2"
+ },
+ "papers": {
+  "untrimmed_mb": 109,
+  "after_trim_mb": 53,
+  "saved_mb": 56,
+  "saved_pct": 51,
+  "back_untrimmed_mb": 109,
+  "back_trimmed_mb": 82,
+  "return_stall_untrimmed_ms": 0,
+  "return_stall_trimmed_ms": 31,
+  "runs": "2/2"
+ }
+}

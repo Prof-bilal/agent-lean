@@ -1,0 +1,6 @@
+__pycache__/
+*.log
+smoke*
+native-smoke*
+heavy-smoke*
+real-smoke*

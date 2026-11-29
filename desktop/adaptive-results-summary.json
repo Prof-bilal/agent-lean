@@ -1,0 +1,226 @@
+{
+ "arms": {
+  "never": {
+   "apps": {
+    "anon": {
+     "returns": 36,
+     "p50_ms": 2.7,
+     "p95_ms": 199.2,
+     "max_ms": 1140.7,
+     "psi_ms": 0.0,
+     "avg_ram_mb": 386,
+     "peak_ram_mb": 394
+    },
+    "file": {
+     "returns": 5,
+     "p50_ms": 1486.5,
+     "p95_ms": 2443.8,
+     "max_ms": 2443.8,
+     "psi_ms": 13.7,
+     "avg_ram_mb": 167,
+     "peak_ram_mb": 390
+    },
+    "mixed": {
+     "returns": 7,
+     "p50_ms": 25.3,
+     "p95_ms": 1469.5,
+     "max_ms": 1469.5,
+     "psi_ms": 0.0,
+     "avg_ram_mb": 307,
+     "peak_ram_mb": 395
+    },
+    "chromium": {
+     "returns": 35,
+     "p50_ms": 397.3,
+     "p95_ms": 466.9,
+     "max_ms": 621.8,
+     "psi_ms": 0.0,
+     "avg_ram_mb": 658,
+     "peak_ram_mb": 806
+    }
+   },
+   "avg_total_ram_mb": 1518,
+   "avg_avail_mb": 2100,
+   "zram_ratio": 2.42,
+   "mib_minutes": [
+    27382.316666666666,
+    18151.475
+   ]
+  },
+  "fixed": {
+   "apps": {
+    "anon": {
+     "returns": 36,
+     "p50_ms": 1182.8000000000002,
+     "p95_ms": 1335.3,
+     "max_ms": 1339.7,
+     "psi_ms": 0.1,
+     "avg_ram_mb": 342,
+     "peak_ram_mb": 394
+    },
+    "file": {
+     "returns": 5,
+     "p50_ms": 1399.4,
+     "p95_ms": 1605.6,
+     "max_ms": 1605.6,
+     "psi_ms": 36.6,
+     "avg_ram_mb": 51,
+     "peak_ram_mb": 389
+    },
+    "mixed": {
+     "returns": 7,
+     "p50_ms": 1269.0,
+     "p95_ms": 1417.3,
+     "max_ms": 1417.3,
+     "psi_ms": 1.6,
+     "avg_ram_mb": 145,
+     "peak_ram_mb": 394
+    },
+    "chromium": {
+     "returns": 35,
+     "p50_ms": 1720.3,
+     "p95_ms": 1889.6,
+     "max_ms": 1893.6,
+     "psi_ms": 0.0,
+     "avg_ram_mb": 579,
+     "peak_ram_mb": 785
+    }
+   },
+   "avg_total_ram_mb": 1117,
+   "avg_avail_mb": 3299,
+   "zram_ratio": 3.11,
+   "mib_minutes": [
+    17259.341666666667,
+    16247.833333333334
+   ],
+   "trims": 62,
+   "quick_returns": 27,
+   "controller_cpu_percent": 10.394,
+   "controller_peak_mb": 15.4,
+   "episodes": 56,
+   "discarded": 0,
+   "thresholds": {
+    "anon": [],
+    "file": [],
+    "mixed": [],
+    "chromium": []
+   },
+   "suspensions": 0,
+   "errors": [],
+   "saved_mib_minutes": [
+    10123,
+    1904
+   ]
+  },
+  "adaptive": {
+   "apps": {
+    "anon": {
+     "returns": 36,
+     "p50_ms": 2.8499999999999996,
+     "p95_ms": 1265.7,
+     "max_ms": 1345.5,
+     "psi_ms": 0.0,
+     "avg_ram_mb": 375,
+     "peak_ram_mb": 394
+    },
+    "file": {
+     "returns": 5,
+     "p50_ms": 1509.4,
+     "p95_ms": 1740.5,
+     "max_ms": 1740.5,
+     "psi_ms": 54.2,
+     "avg_ram_mb": 173,
+     "peak_ram_mb": 395
+    },
+    "mixed": {
+     "returns": 7,
+     "p50_ms": 1284.2,
+     "p95_ms": 1649.3,
+     "max_ms": 1649.3,
+     "psi_ms": 0.1,
+     "avg_ram_mb": 216,
+     "peak_ram_mb": 395
+    },
+    "chromium": {
+     "returns": 35,
+     "p50_ms": 404.2,
+     "p95_ms": 1853.7,
+     "max_ms": 1870.7,
+     "psi_ms": 0.1,
+     "avg_ram_mb": 585,
+     "peak_ram_mb": 788
+    }
+   },
+   "avg_total_ram_mb": 1349,
+   "avg_avail_mb": 2689,
+   "zram_ratio": 3.56,
+   "mib_minutes": [
+    19629.333333333332,
+    20833.641666666666
+   ],
+   "trims": 25,
+   "quick_returns": 13,
+   "controller_cpu_percent": 4.577,
+   "controller_peak_mb": 16.5,
+   "episodes": 30,
+   "discarded": 0,
+   "thresholds": {
+    "anon": [
+     30,
+     30,
+     45,
+     67,
+     30,
+     30,
+     45,
+     67
+    ],
+    "file": [
+     30,
+     45,
+     67,
+     30,
+     45
+    ],
+    "mixed": [
+     30,
+     45,
+     67,
+     100,
+     30,
+     30
+    ],
+    "chromium": [
+     30,
+     45,
+     45,
+     45,
+     45,
+     45,
+     30,
+     30,
+     45,
+     45,
+     45
+    ]
+   },
+   "suspensions": 0,
+   "errors": [],
+   "saved_mib_minutes": [
+    7753,
+    -2682
+   ]
+  }
+ },
+ "criteria": {
+  "C1 p95 latency not worse": "fail",
+  "C2 costly apps 20% better": "fail",
+  "C3 keeps 80% of savings": "fail",
+  "C4 30% fewer quick returns": "pass",
+  "C5 controller overhead": "fail",
+  "C6 under memory pressure": "not run",
+  "C7 no errors": "pass",
+  "C8 at most 2 reversals": "pass",
+  "C9 estimate tracks latency": "fail (rho -0.17, n 77)"
+ }
+}
