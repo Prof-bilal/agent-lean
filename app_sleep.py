@@ -53,8 +53,7 @@ class FocusEvents:
     """Hyprland's event socket. Without it, wait() just sleeps and focus is seen once per round."""
 
     def __init__(self, path=None):
-        self.path = path or (f"{os.environ.get('XDG_RUNTIME_DIR')}/hypr/"
-                             f"{os.environ.get('HYPRLAND_INSTANCE_SIGNATURE')}/.socket2.sock")
+        self.path = path or f"{hypr_dir()}/.socket2.sock"
         self.sock, self.buffer = None, b""
 
     @property
@@ -277,10 +276,26 @@ def addresses(groups):
     return {c["address"] for c in hypr("clients") if cgroup_of(c["pid"]) in groups}
 
 
+def hypr_dir():
+    return f"{os.environ.get('XDG_RUNTIME_DIR')}/hypr/{os.environ.get('HYPRLAND_INSTANCE_SIGNATURE')}"
+
+
+def focused_group():
+    # Hyprland's request socket directly: starting hyprctl costs about 15 ms of CPU each time.
+    with socket.socket(socket.AF_UNIX) as s:
+        s.settimeout(5)
+        s.connect(f"{hypr_dir()}/.socket.sock")
+        s.sendall(b"j/activewindow")
+        reply = b"".join(iter(lambda: s.recv(65536), b""))
+    return cgroup_of(json.loads(reply).get("pid"))
+
+
 def focus_changed(state, ctl):
     """A window gained focus: reset those idle timers and start any recovery window."""
-    used = {exe for exe, (focused, _) in find_apps().items() if focused}
-    for exe in used & set(state):
+    # Runs on every focus change, so it asks only for the active window instead of calling find_apps().
+    group = focused_group()
+    used = {exe for exe, s in state.items() if group in s["groups"]}
+    for exe in used:
         state[exe].update(seen=time.monotonic(), trimmed=False, used=True)
     ctl.recorder.focus(used, time.monotonic(), late=False)
 
@@ -426,6 +441,21 @@ def selftest():
             assert (ROOT / "g/memory.reclaim").read_text() == "400", "stops after one chunk"
         finally:
             ROOT = saved
+    from types import SimpleNamespace
+    global focused_group
+    real, seen = focused_group, []
+    ctl = SimpleNamespace(recorder=SimpleNamespace(focus=lambda used, now, late: seen.append(used)))
+    state = {name: {"groups": groups, "seen": 0, "trimmed": True} for name, groups in
+             (("a", {"g1", "g2"}), ("b", {"g2"}), ("c", {"g3"}))}
+    try:
+        focused_group = lambda: "g2"
+        focus_changed(state, ctl)
+        assert seen == [{"a", "b"}] and not state["a"]["trimmed"] and state["c"]["trimmed"], (seen, state)
+        focused_group = lambda: None
+        focus_changed(state, ctl)
+        assert seen[-1] == set()
+    finally:
+        focused_group = real
     adaptive.selftest()
     print("ok")
 

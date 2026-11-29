@@ -73,6 +73,7 @@ def controller(work, arm):
     assert all(Path(g).name.startswith(PREFIX) for g in groups.values()), "refusing foreign groups"
     focused = lambda: (work / "focus").read_text()
     app_sleep.find_apps = lambda: {n: (n == focused(), {g}) for n, g in groups.items()}
+    app_sleep.focused_group = lambda: groups.get(focused())
     app_sleep.addresses = lambda wanted: {"0x" + n for n, g in groups.items() if g in wanted}
     real_trim = app_sleep.trim
 
