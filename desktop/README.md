@@ -14,7 +14,7 @@ python3 app_sleep.py
 
 That is a dry run. Add `--live` to trim. `--selftest` checks the rules.
 
-To run it as a service, adjust the path in `app-sleep.service` (it expects `~/Documents/omarchy/app-sleep`), then:
+All commands here run from the `desktop/` folder. To run it as a service, adjust the path in `app-sleep.service` (it expects `~/Documents/agent-lean/desktop`), then:
 
 ```bash
 systemctl --user enable --now "$PWD/app-sleep.service"

@@ -4,7 +4,7 @@ PartOf=graphical-session.target
 After=graphical-session.target
 
 [Service]
-ExecStart=/usr/bin/python3 -u %h/Documents/omarchy/app-sleep/app_sleep.py --live
+ExecStart=/usr/bin/python3 -u %h/Documents/agent-lean/desktop/app_sleep.py --live
 Restart=on-failure
 RestartSec=30
 Nice=10
