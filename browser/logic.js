@@ -8,11 +8,16 @@ export const DEFAULTS = {
 };
 export const LOW_MEMORY_BATCH = 3; // a few per check, so memory is measured again before taking more
 
+const bare = (host) => host.replace(/\.$/, '');
+
 /** Host names from what the user typed, e.g. "https://Mail.example.com/inbox, github.com". */
 export function hosts(text) {
   const found = text.split(/[\s,]+/).filter(Boolean).map((word) => {
     try {
-      return new URL(word.includes('://') ? word : `https://${word}`).hostname;
+      // Chromium encodes the "*" of "*.example.com" as %2A.
+      const host = bare(new URL(word.includes('://') ? word : `https://${word}`).hostname)
+        .replace(/^(\*|%2a)\./i, '').replace(/^www\./, '');
+      return host.includes('.') || host === 'localhost' || host.startsWith('[') ? host : '';
     } catch {
       return '';
     }
@@ -24,7 +29,7 @@ export function hosts(text) {
 export function listed(url, sites) {
   let host;
   try {
-    host = new URL(url).hostname;
+    host = bare(new URL(url).hostname);
   } catch {
     return false;
   }
