@@ -10,6 +10,9 @@ const tab = (id, minutesAgo, extra = {}) => ({ id, lastAccessed: NOW - minutesAg
 
 test('site list parsing and matching', () => {
   assert.deepStrictEqual(hosts('https://Mail.Example.com/inbox, github.com\n github.com ,, ::'), ['mail.example.com', 'github.com']);
+  assert.deepStrictEqual(hosts('*.github.com www.example.com. my bank localhost'), ['github.com', 'example.com', 'localhost']);
+  assert.deepStrictEqual(hosts('%2A.github.com'), ['github.com']);
+  assert.ok(listed('https://github.com./', ['github.com']));
   assert.ok(listed('https://gist.github.com/x', ['github.com']));
   assert.ok(!listed('https://notgithub.com/', ['github.com']));
   assert.ok(!listed('not a url', ['github.com']));

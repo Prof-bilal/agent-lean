@@ -4,10 +4,23 @@ A small Chromium extension that puts unused tabs to sleep (Chrome's own tab disc
 
 - A tab sleeps after 30 minutes unused (you choose).
 - When less than 15% of memory is free, tabs unused for 5 minutes sleep early, at most 3 per minute.
+- A tab that played sound counts as used (checked once a minute). After a browser restart, extension reload or suspend, every tab's idle time starts over.
+- With site access (optional, popup button "Protect forms, calls and uploads"), tabs with work to lose are left awake. See below.
+- "Keep this tab awake" in the popup protects the current tab.
 - Visible, playing and pinned tabs, tabs Chrome marks as not discardable, and sites you list never sleep automatically or by the button.
 - "Sleep other tabs" does it at once.
 
-A sleeping tab reloads when you open it. **Text you typed but did not send can be lost**: the extension cannot see forms without access to every site, which it does not ask for.
+A sleeping tab reloads when you open it. **Without site access, sleeping can destroy work in progress, automatically or by the button**: silent calls, screen sharing, WebRTC connections, uploads made by a page, and unsaved or unsent text. Chrome's own safety checks do not apply to extension discards. Pin such tabs, keep them awake, or list their sites.
+
+## Protection with site access
+
+Before discarding, the extension asks the page whether it has changed form fields, text you typed, live camera, microphone or screen capture, an open WebRTC connection, a file upload in progress, or a "leave site?" handler (`onbeforeunload`, or a listener whose code mentions `preventDefault` or `returnValue`). If so, or if the page does not answer, the tab stays awake. Frames that cannot run scripts are ignored.
+
+Limits:
+
+- Tabs opened before you allowed access are only checked for changed fields, live video or audio elements and `onbeforeunload`, until reloaded.
+- Not detected: work inside web workers, WebSocket transfers, uploads given to `fetch` as a ready-made `Request`, canvas drawings, and app state held only in memory, and a "leave site?" listener that hands the event to another function.
+- Some pages stay awake without real need (an `onbeforeunload` handler, a filled form), so less memory is freed. With the six sites below, BBC stayed awake for this reason: 5 tabs slept and browser memory fell by about 41% (5 runs, 2026-11-30), against 57% without protection. The two were measured on different days.
 
 ## Results
 
@@ -33,8 +46,10 @@ Open `chrome://extensions`, switch on Developer mode, choose "Load unpacked" and
 | `storage` | your settings |
 | `system.memory` | how much memory is free |
 | `tabs` (asked only if you list sites) | read tab addresses to match your list |
+| `scripting` | run the page check, only with site access |
+| all sites (optional, asked by the popup button) | look for work that a discard would destroy |
 
-No access to page content, no `debugger`, no remote code, nothing sent anywhere.
+Without the optional access the extension cannot read pages. No `debugger`, no remote code, nothing sent anywhere.
 
 ## What it does not do
 

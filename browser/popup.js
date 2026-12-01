@@ -15,12 +15,50 @@ el('idle').value = settings.idleMinutes;
 el('sites').value = settings.neverSites.join(', ');
 await showCount();
 
+const SITE_ACCESS = { origins: ['<all_urls>'] };
+async function showProtection() {
+  const on = await chrome.permissions.contains(SITE_ACCESS);
+  el('protect').hidden = on;
+  if (on) {
+    el('risk').textContent = 'A sleeping tab reloads when you open it. Tabs with typed text, calls or uploads '
+      + 'are left awake where they can be detected; reload tabs opened before you allowed this. '
+      + 'Detection can miss things, so pin or keep awake what matters.';
+  }
+}
+el('protect').addEventListener('click', async () => {
+  try {
+    await chrome.permissions.request(SITE_ACCESS); // must be the first call in the click
+    await showProtection();
+  } catch (error) {
+    say(`Failed: ${error.message}`);
+  }
+});
+await showProtection();
+
+const [current] = await chrome.tabs.query({ active: true, currentWindow: true });
+el('awake').checked = current.autoDiscardable === false;
+el('awake').addEventListener('change', async () => {
+  try {
+    await chrome.tabs.update(current.id, { autoDiscardable: !el('awake').checked });
+  } catch (error) {
+    el('awake').checked = !el('awake').checked;
+    say(`Failed: ${error.message}`);
+  }
+});
+
 el('paused').addEventListener('change', () => chrome.storage.local.set({ paused: el('paused').checked }));
 
 el('sleep').addEventListener('click', async () => {
-  const reply = await chrome.runtime.sendMessage('sleepOthers');
-  say(reply.error ? `Failed: ${reply.error}` : `Put ${reply.count} tabs to sleep.`);
-  await showCount();
+  el('sleep').disabled = true;
+  try {
+    const reply = await chrome.runtime.sendMessage('sleepOthers');
+    say(reply.error ? `Failed: ${reply.error}` : `Put ${reply.count} tabs to sleep.`);
+    await showCount();
+  } catch (error) {
+    say(`Failed: ${error.message}`);
+  } finally {
+    el('sleep').disabled = false;
+  }
 });
 
 el('save').addEventListener('click', async () => {
