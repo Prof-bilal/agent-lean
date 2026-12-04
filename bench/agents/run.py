@@ -75,7 +75,7 @@ def run_once(agent, task, repo, run_no):
     cmd = AGENTS[agent](TASKS[task], work)
     began = time.monotonic()
     env = {**os.environ, **({"HOME": os.environ["AGENT_BENCH_HOME"]} if os.environ.get("AGENT_BENCH_HOME") else {})}
-    proc = subprocess.Popen(cmd, cwd=work, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    proc = subprocess.Popen(cmd, cwd=work, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     samples = []
     cpu_start = None
     while proc.poll() is None:

@@ -1,0 +1,146 @@
+{
+  "agent": "codex",
+  "task": "question",
+  "run": 1,
+  "exit": 0,
+  "seconds": 25.3,
+  "peak_mb": 618.8,
+  "median_mb": 609.5,
+  "mb_minutes": 228.2,
+  "samples": [
+    {
+      "t": 0.0,
+      "pss_mb": 33.1,
+      "procs": 1
+    },
+    {
+      "t": 1.1,
+      "pss_mb": 295.4,
+      "procs": 7
+    },
+    {
+      "t": 2.1,
+      "pss_mb": 584.3,
+      "procs": 4
+    },
+    {
+      "t": 3.2,
+      "pss_mb": 592.2,
+      "procs": 4
+    },
+    {
+      "t": 4.2,
+      "pss_mb": 597.5,
+      "procs": 4
+    },
+    {
+      "t": 5.3,
+      "pss_mb": 597.5,
+      "procs": 4
+    },
+    {
+      "t": 6.3,
+      "pss_mb": 598.1,
+      "procs": 4
+    },
+    {
+      "t": 7.4,
+      "pss_mb": 598.3,
+      "procs": 4
+    },
+    {
+      "t": 8.5,
+      "pss_mb": 618.8,
+      "procs": 5
+    },
+    {
+      "t": 9.5,
+      "pss_mb": 618.6,
+      "procs": 5
+    },
+    {
+      "t": 10.6,
+      "pss_mb": 618.5,
+      "procs": 5
+    },
+    {
+      "t": 11.6,
+      "pss_mb": 618.5,
+      "procs": 5
+    },
+    {
+      "t": 12.7,
+      "pss_mb": 614.4,
+      "procs": 5
+    },
+    {
+      "t": 13.7,
+      "pss_mb": 614.4,
+      "procs": 5
+    },
+    {
+      "t": 14.8,
+      "pss_mb": 614.4,
+      "procs": 5
+    },
+    {
+      "t": 15.8,
+      "pss_mb": 604.6,
+      "procs": 5
+    },
+    {
+      "t": 16.9,
+      "pss_mb": 604.8,
+      "procs": 5
+    },
+    {
+      "t": 18.0,
+      "pss_mb": 604.8,
+      "procs": 5
+    },
+    {
+      "t": 19.0,
+      "pss_mb": 608.6,
+      "procs": 5
+    },
+    {
+      "t": 20.1,
+      "pss_mb": 610.8,
+      "procs": 5
+    },
+    {
+      "t": 21.1,
+      "pss_mb": 610.8,
+      "procs": 5
+    },
+    {
+      "t": 22.2,
+      "pss_mb": 610.8,
+      "procs": 5
+    },
+    {
+      "t": 23.2,
+      "pss_mb": 610.5,
+      "procs": 5
+    },
+    {
+      "t": 24.3,
+      "pss_mb": 610.5,
+      "procs": 5
+    }
+  ],
+  "mode": "bare",
+  "tokens": {
+    "input": 26531,
+    "cache_read": 75008,
+    "output": 811,
+    "tool_calls": 0
+  },
+  "cost_usd": 0.00778,
+  "log": "rollout-2026-11-29T13-31-14-01a2266e-03ac-7f00-8316-bc57d3a5ebd7.jsonl",
+  "cost_model": {
+    "input": 0.2,
+    "cache_read": 0.02,
+    "output": 1.2
+  }
+}

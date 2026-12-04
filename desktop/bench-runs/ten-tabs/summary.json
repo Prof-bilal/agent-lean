@@ -1,0 +1,737 @@
+{
+  "trim_vs_idle": {
+    "trim_s": {
+      "idle": {
+        "runs": 5,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "trim": {
+        "runs": 5,
+        "median": 17.7,
+        "min": 17.1,
+        "p95": 18.2,
+        "max": 18.2
+      }
+    },
+    "away": {
+      "ram_saved_mib": {
+        "runs": 5,
+        "median": 762.4,
+        "min": 580.2,
+        "p95": 824.9,
+        "max": 824.9
+      },
+      "ram_saved_by_pair_mib": [
+        580.2,
+        824.9,
+        730.8,
+        762.4,
+        812.1
+      ],
+      "ram_saved_pct": {
+        "runs": 5,
+        "median": 40.1,
+        "min": 34.4,
+        "p95": 42.4,
+        "max": 42.4
+      },
+      "available_gain_mib": {
+        "runs": 5,
+        "median": 1039,
+        "min": 312,
+        "p95": 1202,
+        "max": 1202
+      },
+      "available_gain_by_pair_mib": [
+        1159,
+        762,
+        312,
+        1039,
+        1202
+      ],
+      "system_full_stall_ms": {
+        "idle": {
+          "runs": 5,
+          "median": 184.9,
+          "min": 28.1,
+          "p95": 848.2,
+          "max": 848.2
+        },
+        "trim": {
+          "runs": 5,
+          "median": 101.4,
+          "min": 20.7,
+          "p95": 135.7,
+          "max": 135.7
+        }
+      }
+    },
+    "frequent": {
+      "ram_saved_mib": {
+        "runs": 5,
+        "median": 716.6,
+        "min": 532.8,
+        "p95": 775.5,
+        "max": 775.5
+      },
+      "ram_saved_by_pair_mib": [
+        532.8,
+        771.7,
+        672.9,
+        716.6,
+        775.5
+      ],
+      "ram_saved_pct": {
+        "runs": 5,
+        "median": 37.6,
+        "min": 31.5,
+        "p95": 40.5,
+        "max": 40.5
+      },
+      "available_gain_mib": {
+        "runs": 5,
+        "median": 1028,
+        "min": 225,
+        "p95": 1213,
+        "max": 1213
+      },
+      "available_gain_by_pair_mib": [
+        1063,
+        683,
+        225,
+        1028,
+        1213
+      ],
+      "system_full_stall_ms": {
+        "idle": {
+          "runs": 5,
+          "median": 185.0,
+          "min": 28.1,
+          "p95": 848.2,
+          "max": 848.2
+        },
+        "trim": {
+          "runs": 5,
+          "median": 101.4,
+          "min": 22.2,
+          "p95": 136.0,
+          "max": 136.0
+        }
+      },
+      "return_ms": {
+        "chromium": {
+          "idle": {
+            "runs": 5,
+            "median": 15.6,
+            "min": 14.4,
+            "p95": 20.1,
+            "max": 20.1
+          },
+          "trim": {
+            "runs": 5,
+            "median": 63.7,
+            "min": 57.1,
+            "p95": 66.6,
+            "max": 66.6
+          }
+        },
+        "firefox": {
+          "idle": {
+            "runs": 5,
+            "median": 23.7,
+            "min": 21.9,
+            "p95": 35.3,
+            "max": 35.3
+          },
+          "trim": {
+            "runs": 5,
+            "median": 135.6,
+            "min": 99.6,
+            "p95": 180.7,
+            "max": 180.7
+          }
+        }
+      }
+    },
+    "rare": {
+      "ram_saved_mib": {
+        "runs": 5,
+        "median": 518.6,
+        "min": 338.3,
+        "p95": 581.9,
+        "max": 581.9
+      },
+      "ram_saved_by_pair_mib": [
+        338.3,
+        573.3,
+        476.2,
+        518.6,
+        581.9
+      ],
+      "ram_saved_pct": {
+        "runs": 5,
+        "median": 27.2,
+        "min": 19.7,
+        "p95": 30.0,
+        "max": 30.0
+      },
+      "available_gain_mib": {
+        "runs": 5,
+        "median": 879,
+        "min": 39,
+        "p95": 1065,
+        "max": 1065
+      },
+      "available_gain_by_pair_mib": [
+        969,
+        504,
+        39,
+        879,
+        1065
+      ],
+      "system_full_stall_ms": {
+        "idle": {
+          "runs": 5,
+          "median": 185.0,
+          "min": 28.1,
+          "p95": 856.7,
+          "max": 856.7
+        },
+        "trim": {
+          "runs": 5,
+          "median": 101.4,
+          "min": 22.7,
+          "p95": 136.3,
+          "max": 136.3
+        }
+      },
+      "return_ms": {
+        "chromium": {
+          "idle": {
+            "runs": 40,
+            "median": 14.4,
+            "min": 10.0,
+            "p95": 18.6,
+            "max": 21.3
+          },
+          "trim": {
+            "runs": 40,
+            "median": 35.6,
+            "min": 32.0,
+            "p95": 38.7,
+            "max": 39.1
+          }
+        },
+        "firefox": {
+          "idle": {
+            "runs": 40,
+            "median": 17.4,
+            "min": 14.5,
+            "p95": 23.4,
+            "max": 30.9
+          },
+          "trim": {
+            "runs": 40,
+            "median": 78.3,
+            "min": 73.8,
+            "p95": 89.1,
+            "max": 96.3
+          }
+        }
+      }
+    }
+  },
+  "unload_vs_idle": {
+    "trim_s": {
+      "idle": {
+        "runs": 5,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "unload": {
+        "runs": 5,
+        "median": 0.1,
+        "min": 0.1,
+        "p95": 0.2,
+        "max": 0.2
+      }
+    },
+    "away": {
+      "ram_saved_mib": {
+        "runs": 5,
+        "median": 957.3,
+        "min": 707.3,
+        "p95": 1049.6,
+        "max": 1049.6
+      },
+      "ram_saved_by_pair_mib": [
+        707.3,
+        1049.6,
+        936.1,
+        957.3,
+        1000.2
+      ],
+      "ram_saved_pct": {
+        "runs": 5,
+        "median": 50.5,
+        "min": 41.9,
+        "p95": 52.6,
+        "max": 52.6
+      },
+      "available_gain_mib": {
+        "runs": 5,
+        "median": 855,
+        "min": 495,
+        "p95": 1290,
+        "max": 1290
+      },
+      "available_gain_by_pair_mib": [
+        848,
+        953,
+        495,
+        855,
+        1290
+      ],
+      "system_full_stall_ms": {
+        "idle": {
+          "runs": 5,
+          "median": 184.9,
+          "min": 28.1,
+          "p95": 848.2,
+          "max": 848.2
+        },
+        "unload": {
+          "runs": 5,
+          "median": 64.7,
+          "min": 3.6,
+          "p95": 174.9,
+          "max": 174.9
+        }
+      }
+    },
+    "frequent": {
+      "ram_saved_mib": {
+        "runs": 5,
+        "median": 846.2,
+        "min": 595.7,
+        "p95": 909.2,
+        "max": 909.2
+      },
+      "ram_saved_by_pair_mib": [
+        595.7,
+        909.2,
+        792.0,
+        846.2,
+        861.6
+      ],
+      "ram_saved_pct": {
+        "runs": 5,
+        "median": 44.4,
+        "min": 35.2,
+        "p95": 45.6,
+        "max": 45.6
+      },
+      "available_gain_mib": {
+        "runs": 5,
+        "median": 773,
+        "min": 423,
+        "p95": 1219,
+        "max": 1219
+      },
+      "available_gain_by_pair_mib": [
+        712,
+        801,
+        423,
+        773,
+        1219
+      ],
+      "system_full_stall_ms": {
+        "idle": {
+          "runs": 5,
+          "median": 185.0,
+          "min": 28.1,
+          "p95": 848.2,
+          "max": 848.2
+        },
+        "unload": {
+          "runs": 5,
+          "median": 64.7,
+          "min": 3.6,
+          "p95": 175.8,
+          "max": 175.8
+        }
+      },
+      "return_ms": {
+        "chromium": {
+          "idle": {
+            "runs": 5,
+            "median": 15.6,
+            "min": 14.4,
+            "p95": 20.1,
+            "max": 20.1
+          },
+          "unload": {
+            "runs": 5,
+            "median": 330.2,
+            "min": 322.5,
+            "p95": 334.1,
+            "max": 334.1
+          }
+        },
+        "firefox": {
+          "idle": {
+            "runs": 5,
+            "median": 23.7,
+            "min": 21.9,
+            "p95": 35.3,
+            "max": 35.3
+          },
+          "unload": {
+            "runs": 5,
+            "median": 373.6,
+            "min": 370.5,
+            "p95": 385.2,
+            "max": 385.2
+          }
+        }
+      }
+    },
+    "rare": {
+      "ram_saved_mib": {
+        "runs": 5,
+        "median": -319.3,
+        "min": -553.7,
+        "p95": -258.2,
+        "max": -258.2
+      },
+      "ram_saved_by_pair_mib": [
+        -553.7,
+        -258.2,
+        -338.9,
+        -319.3,
+        -267.6
+      ],
+      "ram_saved_pct": {
+        "runs": 5,
+        "median": -16.8,
+        "min": -32.2,
+        "p95": -12.8,
+        "max": -12.8
+      },
+      "available_gain_mib": {
+        "runs": 5,
+        "median": -342,
+        "min": -682,
+        "p95": 119,
+        "max": 119
+      },
+      "available_gain_by_pair_mib": [
+        -482,
+        -342,
+        -682,
+        -318,
+        119
+      ],
+      "system_full_stall_ms": {
+        "idle": {
+          "runs": 5,
+          "median": 185.0,
+          "min": 28.1,
+          "p95": 856.7,
+          "max": 856.7
+        },
+        "unload": {
+          "runs": 5,
+          "median": 92.2,
+          "min": 3.6,
+          "p95": 246.8,
+          "max": 246.8
+        }
+      },
+      "return_ms": {
+        "chromium": {
+          "idle": {
+            "runs": 40,
+            "median": 14.4,
+            "min": 10.0,
+            "p95": 18.6,
+            "max": 21.3
+          },
+          "unload": {
+            "runs": 40,
+            "median": 326.1,
+            "min": 319.9,
+            "p95": 373.2,
+            "max": 374.7
+          }
+        },
+        "firefox": {
+          "idle": {
+            "runs": 40,
+            "median": 17.4,
+            "min": 14.5,
+            "p95": 23.4,
+            "max": 30.9
+          },
+          "unload": {
+            "runs": 40,
+            "median": 379.6,
+            "min": 345.0,
+            "p95": 431.6,
+            "max": 441.2
+          }
+        }
+      }
+    }
+  },
+  "unload_vs_trim": {
+    "trim_s": {
+      "trim": {
+        "runs": 5,
+        "median": 17.7,
+        "min": 17.1,
+        "p95": 18.2,
+        "max": 18.2
+      },
+      "unload": {
+        "runs": 5,
+        "median": 0.1,
+        "min": 0.1,
+        "p95": 0.2,
+        "max": 0.2
+      }
+    },
+    "away": {
+      "ram_saved_mib": {
+        "runs": 5,
+        "median": 194.9,
+        "min": 127.0,
+        "p95": 224.8,
+        "max": 224.8
+      },
+      "ram_saved_by_pair_mib": [
+        127.0,
+        224.8,
+        205.3,
+        194.9,
+        188.2
+      ],
+      "ram_saved_pct": {
+        "runs": 5,
+        "median": 17.1,
+        "min": 11.5,
+        "p95": 19.2,
+        "max": 19.2
+      },
+      "available_gain_mib": {
+        "runs": 5,
+        "median": 88,
+        "min": -311,
+        "p95": 191,
+        "max": 191
+      },
+      "available_gain_by_pair_mib": [
+        -311,
+        191,
+        183,
+        -184,
+        88
+      ],
+      "system_full_stall_ms": {
+        "trim": {
+          "runs": 5,
+          "median": 101.4,
+          "min": 20.7,
+          "p95": 135.7,
+          "max": 135.7
+        },
+        "unload": {
+          "runs": 5,
+          "median": 64.7,
+          "min": 3.6,
+          "p95": 174.9,
+          "max": 174.9
+        }
+      }
+    },
+    "frequent": {
+      "ram_saved_mib": {
+        "runs": 5,
+        "median": 119.1,
+        "min": 62.9,
+        "p95": 137.5,
+        "max": 137.5
+      },
+      "ram_saved_by_pair_mib": [
+        62.9,
+        137.5,
+        119.1,
+        129.6,
+        86.1
+      ],
+      "ram_saved_pct": {
+        "runs": 5,
+        "median": 10.1,
+        "min": 5.4,
+        "p95": 11.2,
+        "max": 11.2
+      },
+      "available_gain_mib": {
+        "runs": 5,
+        "median": 6,
+        "min": -351,
+        "p95": 198,
+        "max": 198
+      },
+      "available_gain_by_pair_mib": [
+        -351,
+        118,
+        198,
+        -255,
+        6
+      ],
+      "system_full_stall_ms": {
+        "trim": {
+          "runs": 5,
+          "median": 101.4,
+          "min": 22.2,
+          "p95": 136.0,
+          "max": 136.0
+        },
+        "unload": {
+          "runs": 5,
+          "median": 64.7,
+          "min": 3.6,
+          "p95": 175.8,
+          "max": 175.8
+        }
+      },
+      "return_ms": {
+        "chromium": {
+          "trim": {
+            "runs": 5,
+            "median": 63.7,
+            "min": 57.1,
+            "p95": 66.6,
+            "max": 66.6
+          },
+          "unload": {
+            "runs": 5,
+            "median": 330.2,
+            "min": 322.5,
+            "p95": 334.1,
+            "max": 334.1
+          }
+        },
+        "firefox": {
+          "trim": {
+            "runs": 5,
+            "median": 135.6,
+            "min": 99.6,
+            "p95": 180.7,
+            "max": 180.7
+          },
+          "unload": {
+            "runs": 5,
+            "median": 373.6,
+            "min": 370.5,
+            "p95": 385.2,
+            "max": 385.2
+          }
+        }
+      }
+    },
+    "rare": {
+      "ram_saved_mib": {
+        "runs": 5,
+        "median": -838.0,
+        "min": -892.1,
+        "p95": -815.2,
+        "max": -815.2
+      },
+      "ram_saved_by_pair_mib": [
+        -892.1,
+        -831.5,
+        -815.2,
+        -838.0,
+        -849.5
+      ],
+      "ram_saved_pct": {
+        "runs": 5,
+        "median": -60.5,
+        "min": -64.7,
+        "p95": -57.7,
+        "max": -57.7
+      },
+      "available_gain_mib": {
+        "runs": 5,
+        "median": -946,
+        "min": -1451,
+        "p95": -721,
+        "max": -721
+      },
+      "available_gain_by_pair_mib": [
+        -1451,
+        -846,
+        -721,
+        -1197,
+        -946
+      ],
+      "system_full_stall_ms": {
+        "trim": {
+          "runs": 5,
+          "median": 101.4,
+          "min": 22.7,
+          "p95": 136.3,
+          "max": 136.3
+        },
+        "unload": {
+          "runs": 5,
+          "median": 92.2,
+          "min": 3.6,
+          "p95": 246.8,
+          "max": 246.8
+        }
+      },
+      "return_ms": {
+        "chromium": {
+          "trim": {
+            "runs": 40,
+            "median": 35.6,
+            "min": 32.0,
+            "p95": 38.7,
+            "max": 39.1
+          },
+          "unload": {
+            "runs": 40,
+            "median": 326.1,
+            "min": 319.9,
+            "p95": 373.2,
+            "max": 374.7
+          }
+        },
+        "firefox": {
+          "trim": {
+            "runs": 40,
+            "median": 78.3,
+            "min": 73.8,
+            "p95": 89.1,
+            "max": 96.3
+          },
+          "unload": {
+            "runs": 40,
+            "median": 379.6,
+            "min": 345.0,
+            "p95": 431.6,
+            "max": 441.2
+          }
+        }
+      }
+    }
+  }
+}

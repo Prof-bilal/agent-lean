@@ -1,0 +1,121 @@
+{
+  "agent": "codex",
+  "task": "survey",
+  "run": 1,
+  "exit": 0,
+  "seconds": 20.0,
+  "peak_mb": 641.3,
+  "median_mb": 604.8,
+  "mb_minutes": 176.9,
+  "samples": [
+    {
+      "t": 0.0,
+      "pss_mb": 33.2,
+      "procs": 1
+    },
+    {
+      "t": 1.1,
+      "pss_mb": 511.7,
+      "procs": 5
+    },
+    {
+      "t": 2.1,
+      "pss_mb": 589.6,
+      "procs": 4
+    },
+    {
+      "t": 3.2,
+      "pss_mb": 597.9,
+      "procs": 4
+    },
+    {
+      "t": 4.2,
+      "pss_mb": 604.4,
+      "procs": 4
+    },
+    {
+      "t": 5.3,
+      "pss_mb": 604.4,
+      "procs": 4
+    },
+    {
+      "t": 6.4,
+      "pss_mb": 604.8,
+      "procs": 4
+    },
+    {
+      "t": 7.4,
+      "pss_mb": 604.0,
+      "procs": 4
+    },
+    {
+      "t": 8.5,
+      "pss_mb": 602.9,
+      "procs": 4
+    },
+    {
+      "t": 9.5,
+      "pss_mb": 641.3,
+      "procs": 6
+    },
+    {
+      "t": 10.6,
+      "pss_mb": 616.5,
+      "procs": 5
+    },
+    {
+      "t": 11.6,
+      "pss_mb": 616.5,
+      "procs": 5
+    },
+    {
+      "t": 12.7,
+      "pss_mb": 616.5,
+      "procs": 5
+    },
+    {
+      "t": 13.7,
+      "pss_mb": 616.5,
+      "procs": 5
+    },
+    {
+      "t": 14.8,
+      "pss_mb": 616.5,
+      "procs": 5
+    },
+    {
+      "t": 15.8,
+      "pss_mb": 615.7,
+      "procs": 5
+    },
+    {
+      "t": 16.9,
+      "pss_mb": 615.7,
+      "procs": 5
+    },
+    {
+      "t": 18.0,
+      "pss_mb": 615.0,
+      "procs": 5
+    },
+    {
+      "t": 19.0,
+      "pss_mb": 291.1,
+      "procs": 1
+    }
+  ],
+  "mode": "bare",
+  "tokens": {
+    "input": 5761,
+    "cache_read": 24704,
+    "output": 702,
+    "tool_calls": 0
+  },
+  "cost_usd": 0.002489,
+  "log": "rollout-2026-11-29T13-32-50-01a2266f-7c46-76d3-afcb-2499bc657215.jsonl",
+  "cost_model": {
+    "input": 0.2,
+    "cache_read": 0.02,
+    "output": 1.2
+  }
+}

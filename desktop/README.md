@@ -14,7 +14,7 @@ python3 app_sleep.py
 
 That is a dry run. Add `--live` to trim. `--selftest` checks the rules.
 
-All commands here run from the `desktop/` folder. To run it as a service, adjust the path in `app-sleep.service` (it expects `~/Documents/agent-lean/desktop`), then:
+All commands here run from the `desktop/` folder. The service file expects the repository at `~/Documents/agent-lean`: `git clone https://github.com/Prof-bilal/lean-desktop ~/Documents/agent-lean`. To run it as a service, adjust the path in `app-sleep.service` (it expects `~/Documents/agent-lean/desktop`), then:
 
 ```bash
 systemctl --user enable --now "$PWD/app-sleep.service"

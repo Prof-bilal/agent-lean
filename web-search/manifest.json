@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "agentlean.web-search",
+  "name": "Web Search",
+  "version": "1.1.0",
+  "description": "Search the web from Omarchy before opening a browser",
+  "kinds": ["overlay", "bar-widget"],
+  "entryPoints": { "overlay": "Overlay.qml", "barWidget": "BarSearch.qml" },
+  "barWidget": {
+    "displayName": "Web Search",
+    "category": "Tools",
+    "defaultSection": "left",
+    "allowMultiple": false
+  }
+}

@@ -52,7 +52,7 @@ const AGENTS = [
   plugin('codex', 'Codex', 'codex', {
     installed: () => /\[plugins\."codex-lean@/.test(read(path.join(process.env.CODEX_HOME || home('.codex'), 'config.toml'))),
     registry: () => home('.config', 'codex-lean', 'servers.json'),
-    add: [['plugin', 'marketplace', 'add', 'Prof-bilal/agent-lean'], ['plugin', 'add', 'codex-lean@agent-lean']],
+    add: [['plugin', 'marketplace', 'add', 'Prof-bilal/lean-desktop'], ['plugin', 'add', 'codex-lean@agent-lean']],
     remove: [['plugin', 'remove', 'codex-lean@agent-lean']],
     after: 'in Codex, run $lean-import to move your MCP servers behind lean',
     restore: 'run $lean-restore in Codex',

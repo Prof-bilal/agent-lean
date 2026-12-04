@@ -1,0 +1,188 @@
+{
+  "agent": "claude",
+  "task": "question",
+  "run": 1,
+  "exit": 0,
+  "seconds": 33.4,
+  "peak_mb": 352.9,
+  "median_mb": 320.5,
+  "mb_minutes": 142.0,
+  "samples": [
+    {
+      "t": 0.0,
+      "pss_mb": 0.3,
+      "procs": 1
+    },
+    {
+      "t": 1.1,
+      "pss_mb": 89.4,
+      "procs": 1
+    },
+    {
+      "t": 2.1,
+      "pss_mb": 164.1,
+      "procs": 1
+    },
+    {
+      "t": 3.1,
+      "pss_mb": 147.8,
+      "procs": 1
+    },
+    {
+      "t": 4.2,
+      "pss_mb": 145.2,
+      "procs": 1
+    },
+    {
+      "t": 5.2,
+      "pss_mb": 144.8,
+      "procs": 1
+    },
+    {
+      "t": 6.3,
+      "pss_mb": 145.6,
+      "procs": 1
+    },
+    {
+      "t": 7.3,
+      "pss_mb": 147.3,
+      "procs": 1
+    },
+    {
+      "t": 8.3,
+      "pss_mb": 147.8,
+      "procs": 1
+    },
+    {
+      "t": 9.4,
+      "pss_mb": 193.3,
+      "procs": 2
+    },
+    {
+      "t": 10.5,
+      "pss_mb": 343.0,
+      "procs": 3
+    },
+    {
+      "t": 11.5,
+      "pss_mb": 317.8,
+      "procs": 3
+    },
+    {
+      "t": 12.5,
+      "pss_mb": 346.2,
+      "procs": 2
+    },
+    {
+      "t": 13.6,
+      "pss_mb": 308.4,
+      "procs": 2
+    },
+    {
+      "t": 14.6,
+      "pss_mb": 321.8,
+      "procs": 3
+    },
+    {
+      "t": 15.7,
+      "pss_mb": 322.5,
+      "procs": 3
+    },
+    {
+      "t": 16.7,
+      "pss_mb": 325.5,
+      "procs": 6
+    },
+    {
+      "t": 17.8,
+      "pss_mb": 322.6,
+      "procs": 2
+    },
+    {
+      "t": 18.8,
+      "pss_mb": 319.1,
+      "procs": 2
+    },
+    {
+      "t": 19.8,
+      "pss_mb": 331.8,
+      "procs": 3
+    },
+    {
+      "t": 20.9,
+      "pss_mb": 331.3,
+      "procs": 3
+    },
+    {
+      "t": 21.9,
+      "pss_mb": 327.4,
+      "procs": 2
+    },
+    {
+      "t": 23.0,
+      "pss_mb": 323.5,
+      "procs": 2
+    },
+    {
+      "t": 24.0,
+      "pss_mb": 334.8,
+      "procs": 2
+    },
+    {
+      "t": 25.1,
+      "pss_mb": 329.9,
+      "procs": 2
+    },
+    {
+      "t": 26.1,
+      "pss_mb": 338.2,
+      "procs": 2
+    },
+    {
+      "t": 27.1,
+      "pss_mb": 332.5,
+      "procs": 2
+    },
+    {
+      "t": 28.2,
+      "pss_mb": 332.3,
+      "procs": 2
+    },
+    {
+      "t": 29.2,
+      "pss_mb": 352.9,
+      "procs": 2
+    },
+    {
+      "t": 30.3,
+      "pss_mb": 310.3,
+      "procs": 1
+    },
+    {
+      "t": 31.3,
+      "pss_mb": 310.3,
+      "procs": 1
+    },
+    {
+      "t": 32.4,
+      "pss_mb": 310.3,
+      "procs": 1
+    }
+  ],
+  "mode": "lean",
+  "tokens": {
+    "input": 16,
+    "cache_write": 61910,
+    "cache_read": 400668,
+    "output": 2730,
+    "tool_calls": 3
+  },
+  "cost_usd": 0.011564,
+  "log": "d63392e9-691a-4110-9e52-b3a02f4d94f0.jsonl",
+  "cost_model": {
+    "input": 0.1,
+    "cache_write": 0.1,
+    "cache_read": 0.01,
+    "output": 0.5
+  }
+}

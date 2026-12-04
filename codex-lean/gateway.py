@@ -152,10 +152,28 @@ def write_json(path, data):
 
 
 class Gateway:
-    def __init__(self):
+    def __init__(self, stats_path=None):
         self.children = {}
         self.lock = threading.Lock()
         self.locks = {}  # per server, so one slow start doesn't block the others
+        self.stats_path = stats_path
+        self.idle_stops = 0
+        self.last_idle_stop = None
+        self.last_stats = None
+        self.publish_stats()
+
+    def publish_stats(self):
+        """Call under the gateway lock after startup. Telemetry must never block serving on failure."""
+        if self.stats_path is None:
+            return
+        stats = {"running": sum(child.proc.poll() is None for child in self.children.values()),
+                 "idle_stops": self.idle_stops, "last_idle_stop": self.last_idle_stop}
+        if stats != self.last_stats:
+            try:
+                write_json(self.stats_path, stats)
+            except OSError:
+                return
+            self.last_stats = stats
 
     def servers(self):
         """Registry entries visible from this chat's folder."""
@@ -172,7 +190,10 @@ class Gateway:
                 child.last_used = time.monotonic()
                 return child
             entry = self.servers()[name]
-            child = self.children[name] = Child(name, entry)
+            child = Child(name, entry)
+            with self.lock:
+                self.children[name] = child
+                self.publish_stats()
             self.remember(name, entry, child.list_tools())
             return child
 
@@ -217,9 +238,23 @@ class Gateway:
                      if (c is only and not c.pending) or (only is None and should_stop(c, now))]
             stopped = [self.children.pop(n) for n in stale]
         for child in stopped:
+            idle = only is None and child.proc.poll() is None
             child.stop()
+            if idle:
+                with self.lock:
+                    self.idle_stops += 1
+                    self.last_idle_stop = int(time.time())
+        with self.lock:
+            self.publish_stats()
 
     def close(self):
+        with self.lock:
+            stats_path, self.stats_path = self.stats_path, None
+        if stats_path is not None:
+            try:
+                stats_path.unlink(missing_ok=True)
+            except OSError:
+                pass
         for child in self.children.values():
             child.stop()
 
@@ -229,7 +264,13 @@ def entry_key(entry):
 
 
 def serve():
-    gateway = Gateway()
+    runtime = Path(os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}")
+    try:
+        start = Path("/proc/self/stat").read_text().rsplit(")", 1)[1].split()[19]
+        stats_path = runtime / "codex-lean" / f"{os.getpid()}-{start}.json"
+    except (OSError, IndexError):
+        stats_path = None
+    gateway = Gateway(stats_path)
     output = threading.Lock()
 
     def reply(request_id, **body):
@@ -375,11 +416,14 @@ def selftest():
     with tempfile.TemporaryDirectory() as folder:
         REGISTRY, CACHE = Path(folder, "servers.json"), Path(folder, "cache.json")
         write_json(REGISTRY, {"fake": {"command": sys.executable, "args": ["-c", FAKE_SERVER]}})
-        gateway = Gateway()
+        stats_path = Path(folder, "stats.json")
+        gateway = Gateway(stats_path)
         try:
             assert [t["name"] for t in gateway.tools()] == ["fake__pid"]
             assert not gateway.children, "listing tools must not leave a server running"
+            assert load_json(stats_path, None) == {"running": 0, "idle_stops": 0, "last_idle_stop": None}
             first = gateway.call({"name": "fake__pid", "arguments": {}})
+            assert load_json(stats_path, None)["running"] == 1
             child = gateway.children["fake"]
             assert gateway.call({"name": "fake__pid", "arguments": {}}) == first, "should reuse"
             now = time.monotonic()
@@ -391,11 +435,14 @@ def selftest():
             assert should_stop(child, now), "idle long enough"
             gateway.reap()
             assert child.proc.poll() is not None and not gateway.children
+            stats = load_json(stats_path, None)
+            assert stats["running"] == 0 and stats["idle_stops"] == 1 and stats["last_idle_stop"] > 0, stats
             helper = int(first["content"][0]["text"].split()[1])
             assert exited(helper), "stopping a server must stop what it started"
             assert gateway.call({"name": "fake__pid", "arguments": {}}) != first, "should restart"
         finally:
             gateway.close()
+        assert not stats_path.exists()
         CONFIG, REGISTRY = Path(folder, "config.toml"), Path(folder, "new", "servers.json")
         original = ('model = "m"\n[mcp_servers.a]\ncommand = "a"\nargs = ["x"]\n[mcp_servers.a.tools.t]\napproval_mode = "approve"\n'
                     '[mcp_servers.web]\nurl = "u"\n[mcp_servers.off]\ncommand = "o"\nenabled = false\n'

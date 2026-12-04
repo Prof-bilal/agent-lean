@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Benchmark 10 real apps on an invisible test display: untrimmed vs trimmed, then coming back to them.
+"""Benchmark real apps and AI agents on an invisible test display: untrimmed, trimmed, and trimmed harder.
 
 usage: real_bench.py [--reps=2] [--only=a,b] [--smoke] | --report
 Real websites (Chromium, Firefox) need internet. Every app gets an empty temporary HOME: no sign-ins.
@@ -20,7 +20,11 @@ from app_sleep import ROOT, available_mb, trim
 
 nb.SETTLE, nb.AFTER = 90, 15  # real pages keep loading for a while after launch
 SMOKE = "--smoke" in sys.argv
-OUT = Path(__file__).with_name("real-smoke.jsonl" if SMOKE else "real-results.jsonl")
+OUT = Path(__file__).with_name("real-smoke.jsonl" if SMOKE else "all-apps-results.jsonl")
+# idle: nothing. trim: what app-sleep does today (one write). deep: experimental, repeated while it still helps.
+ARMS = ("idle", "trim", "deep")
+AGENTS = {"claude-code": ["claude"], "codex": ["codex", "--no-daemon"], "opencode": ["opencode"],
+          "copilot-cli": ["copilot"], "crush": ["crush"], "cline": ["cline"]}
 SITES = ["https://www.youtube.com", "https://github.com/Prof-bilal/omarchy-app-sleep",
          "https://news.ycombinator.com", "https://en.wikipedia.org/wiki/Linux",
          "https://github.com/omacom/omarchy", "https://www.bbc.com"]
@@ -50,7 +54,22 @@ def apps(work):
         "omawrite": ["omawrite", str(doc)],
         "papers": ["papers", str(pdf)] if pdf else None,
     }
+    for name, (tool, *flags) in AGENTS.items():  # in a terminal, signed out
+        # Real path, because version-manager shims do not work with an empty HOME.
+        real = subprocess.run(["mise", "which", tool], capture_output=True, text=True).stdout.strip() or shutil.which(tool)
+        found[name] = ["foot", "-e", real, *flags] if real and "/mise/shims/" not in real else None
     return {n: c for n, c in found.items() if c and shutil.which(c[0])}
+
+
+def deep_trim(group, passes=4):
+    """Reclaim again while a pass still frees at least 2%, preferring anonymous memory."""
+    d = ROOT / group.lstrip("/")
+    for _ in range(passes):
+        before = int((d / "memory.current").read_text())
+        with open(d / "memory.reclaim", "wb", buffering=0) as f:
+            f.write(f"{before} swappiness=200".encode())
+        if before - int((d / "memory.current").read_text()) < 0.02 * before:
+            return
 
 
 def emit(row):
@@ -61,11 +80,16 @@ def emit(row):
 def trial(name, command, display, arm, rep, work):
     unit = f"real-{os.getpid()}-{name}-{rep}-{arm}"
     command, env = nb.isolate(work, unit, command)
+    nb.SETTLE = 20 if SMOKE else 45 if name in AGENTS else 90
     app = nb.App(command, env, display, unit)
     try:
         row = {"app": name, "arm": arm, "rep": rep, "start": app.measure()}
+        started = time.monotonic()
         if arm == "trim":
             trim(app.group)
+        elif arm == "deep":
+            deep_trim(app.group)
+        row["trim_s"] = round(time.monotonic() - started, 2)
         time.sleep(nb.AFTER)
         row["away"] = app.measure()
         app.use()
@@ -101,7 +125,7 @@ def run():
         OUT.write_text("")
         for rep in range(reps):
             for name, command in chosen.items():
-                arms = ("idle", "trim") if rep % 2 == 0 else ("trim", "idle")  # rotate order
+                arms = ARMS[rep % 3:] + ARMS[:rep % 3]  # rotate order
                 for arm in arms:
                     try:
                         trial(name, command, display, arm, rep, work)
@@ -117,21 +141,30 @@ def report():
     rows = [json.loads(line) for line in OUT.read_text().splitlines()]
     result = {}
     for name in dict.fromkeys(r["app"] for r in rows):
-        idle = [r for r in rows if r["app"] == name and r["arm"] == "idle"]
-        trim_rows = [r for r in rows if r["app"] == name and r["arm"] == "trim"]
-        if not idle or not trim_rows:
+        arms = {arm: [r for r in rows if r["app"] == name and r["arm"] == arm] for arm in ARMS}
+        if not arms["idle"] or not arms["trim"]:
             continue
-        ram = lambda rs, phase: s.median(r[phase]["ram"] for r in rs)
-        stall = lambda rs: s.median(r["back"]["stall_ms"] - r["away"]["stall_ms"] for r in rs)
-        base = ram(idle, "away")
-        trimmed = ram(trim_rows, "away")
-        result[name] = {"untrimmed_mb": round(ram(idle, "start")), "after_trim_mb": round(trimmed),
-                        "saved_mb": round(base - trimmed), "saved_pct": round(100 * (base - trimmed) / base) if base else 0,
-                        "back_untrimmed_mb": round(ram(idle, "back")), "back_trimmed_mb": round(ram(trim_rows, "back")),
-                        "return_stall_untrimmed_ms": round(stall(idle)), "return_stall_trimmed_ms": round(stall(trim_rows)),
-                        "runs": f"{len(idle)}/{len(trim_rows)}"}
-    OUT.with_name(OUT.stem + "-summary.json").write_text(json.dumps(result, indent=1))
-    print(json.dumps(result, indent=1))
+        med = lambda arm, f: round(s.median(f(r) for r in arms[arm]))
+        entry = {"untrimmed_mb": med("idle", lambda r: r["start"]["ram"])}
+        for arm in ARMS:
+            if not arms[arm]:
+                continue
+            entry[arm] = {"after_mb": med(arm, lambda r: r["away"]["ram"]), "back_mb": med(arm, lambda r: r["back"]["ram"]),
+                          "return_stall_ms": med(arm, lambda r: r["back"]["stall_ms"] - r["away"]["stall_ms"]),
+                          "refaults": med(arm, lambda r: r["back"]["refaults"] - r["away"]["refaults"]),
+                          "trim_s": round(s.median(r.get("trim_s", 0) for r in arms[arm]), 1), "runs": len(arms[arm])}
+        result[name] = entry
+    totals = {}
+    for arm in ARMS[1:]:
+        have = [e for e in result.values() if arm in e]
+        base = sum(e["untrimmed_mb"] for e in have)
+        if base:
+            totals[arm] = {"apps": len(have), "untrimmed_mb": base,
+                           **{f"saved_{k}_pct": round(100 * (1 - sum(e[arm][f"{k}_mb"] for e in have) / base), 1)
+                              for k in ("after", "back")}}
+    out = {"apps": result, "totals": totals}
+    OUT.with_name(OUT.stem + "-summary.json").write_text(json.dumps(out, indent=1))
+    print(json.dumps(out, indent=1))
 
 
 if __name__ == "__main__":

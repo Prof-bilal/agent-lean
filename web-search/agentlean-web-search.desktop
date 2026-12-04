@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Web Search
+Comment=Search the web from Omarchy
+Exec=omarchy-shell shell summon agentlean.web-search
+Icon=system-search
+Terminal=false
+Categories=Utility;
+Keywords=web;search;lookup;

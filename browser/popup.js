@@ -35,6 +35,31 @@ el('protect').addEventListener('click', async () => {
 });
 await showProtection();
 
+el('lighter').addEventListener('click', async () => {
+  try {
+    if (!await chrome.permissions.request(SITE_ACCESS)) {
+      return say('Site access is required for protected sleep.');
+    }
+    await chrome.storage.local.set({ idleMinutes: 3, requireProtection: true, paused: false });
+    el('idle').value = 3;
+    el('paused').checked = false;
+    await showProtection();
+    say('Protected sleep enabled. Save your work before reloading existing tabs to enable the full page checks.');
+  } catch (error) {
+    say(`Failed: ${error.message}`);
+  }
+});
+
+el('usage').addEventListener('click', async () => {
+  try {
+    if (!await chrome.permissions.request({ permissions: ['nativeMessaging'] })) return;
+    const reply = await chrome.runtime.sendMessage('publishStats');
+    say(reply?.ok ? 'Tab counts shared.' : 'Usage panel bridge unavailable. Check its registration.');
+  } catch {
+    say('Could not share tab counts.');
+  }
+});
+
 const [current] = await chrome.tabs.query({ active: true, currentWindow: true });
 el('awake').checked = current.autoDiscardable === false;
 el('awake').addEventListener('change', async () => {

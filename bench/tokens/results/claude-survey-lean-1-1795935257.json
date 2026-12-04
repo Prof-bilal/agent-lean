@@ -1,0 +1,108 @@
+{
+  "agent": "claude",
+  "task": "survey",
+  "run": 1,
+  "exit": 0,
+  "seconds": 16.7,
+  "peak_mb": 383.3,
+  "median_mb": 320.9,
+  "mb_minutes": 72.6,
+  "samples": [
+    {
+      "t": 0.0,
+      "pss_mb": 31.7,
+      "procs": 1
+    },
+    {
+      "t": 1.1,
+      "pss_mb": 159.6,
+      "procs": 1
+    },
+    {
+      "t": 2.1,
+      "pss_mb": 152.8,
+      "procs": 1
+    },
+    {
+      "t": 3.1,
+      "pss_mb": 150.1,
+      "procs": 1
+    },
+    {
+      "t": 4.2,
+      "pss_mb": 231.0,
+      "procs": 1
+    },
+    {
+      "t": 5.2,
+      "pss_mb": 346.5,
+      "procs": 3
+    },
+    {
+      "t": 6.3,
+      "pss_mb": 383.3,
+      "procs": 4
+    },
+    {
+      "t": 7.3,
+      "pss_mb": 311.3,
+      "procs": 2
+    },
+    {
+      "t": 8.3,
+      "pss_mb": 310.9,
+      "procs": 2
+    },
+    {
+      "t": 9.4,
+      "pss_mb": 321.1,
+      "procs": 2
+    },
+    {
+      "t": 10.4,
+      "pss_mb": 324.7,
+      "procs": 2
+    },
+    {
+      "t": 11.5,
+      "pss_mb": 320.9,
+      "procs": 2
+    },
+    {
+      "t": 12.5,
+      "pss_mb": 320.9,
+      "procs": 2
+    },
+    {
+      "t": 13.6,
+      "pss_mb": 322.3,
+      "procs": 2
+    },
+    {
+      "t": 14.6,
+      "pss_mb": 334.6,
+      "procs": 2
+    },
+    {
+      "t": 15.7,
+      "pss_mb": 336.5,
+      "procs": 2
+    }
+  ],
+  "mode": "lean",
+  "tokens": {
+    "input": 8,
+    "cache_write": 64008,
+    "cache_read": 156918,
+    "output": 2438,
+    "tool_calls": 1
+  },
+  "cost_usd": 0.00919,
+  "log": "7f65a5d6-dc7c-4800-ab2b-79b87f66143b.jsonl",
+  "cost_model": {
+    "input": 0.1,
+    "cache_write": 0.1,
+    "cache_read": 0.01,
+    "output": 0.5
+  }
+}

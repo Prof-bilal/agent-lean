@@ -1,0 +1,13 @@
+Your Linux desktop is not slow. It is just hosting a small city of tabs, apps, and coding agents.
+
+Meet agent-lean: a tiny toolkit that gives your memory some breathing room.
+
+With claude-lean, MCP servers wait until you actually call a tool. With codex-lean, same idea: less idle baggage, more room for the work in front of you.
+
+And when your browser gets tab-happy, browser-lean puts unused Chromium tabs to sleep. The latest update is friendlier to real life: it checks for unsent forms, calls, uploads, screen capture, and WebRTC before it lets a tab nap. You can even keep one tab awake with a click.
+
+On the desktop side, app-sleep trims idle apps without closing them or freezing them.
+
+One command. Less idle memory. More room to build.
+
+agent-lean: keep your tools ready, and your desktop responsive.

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "agentlean.usage",
+  "name": "Agent-Lean Usage",
+  "version": "1.0.0",
+  "description": "Live memory, agent, trim, and browser statistics",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "UsageWidget.qml" },
+  "barWidget": {
+    "displayName": "Agent-Lean Usage",
+    "category": "System",
+    "defaultSection": "right",
+    "allowMultiple": false
+  }
+}

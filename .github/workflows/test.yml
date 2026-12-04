@@ -14,6 +14,7 @@ jobs:
           python-version: "3.12"
       - run: npm test
         timeout-minutes: 5
+      - run: python3 -B -m unittest discover -s panel
       # low.py --selftest moves processes with the user's systemd, which the runner does not offer.
       - name: Python self-tests
         timeout-minutes: 5

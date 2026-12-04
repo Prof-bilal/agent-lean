@@ -1,0 +1,88 @@
+{
+  "agent": "claude",
+  "task": "survey",
+  "run": 2,
+  "exit": 0,
+  "seconds": 12.4,
+  "peak_mb": 313.9,
+  "median_mb": 289.5,
+  "mb_minutes": 54.2,
+  "samples": [
+    {
+      "t": 0.0,
+      "pss_mb": 32.6,
+      "procs": 1
+    },
+    {
+      "t": 1.1,
+      "pss_mb": 313.9,
+      "procs": 2
+    },
+    {
+      "t": 2.1,
+      "pss_mb": 282.3,
+      "procs": 2
+    },
+    {
+      "t": 3.1,
+      "pss_mb": 277.4,
+      "procs": 2
+    },
+    {
+      "t": 4.1,
+      "pss_mb": 280.2,
+      "procs": 2
+    },
+    {
+      "t": 5.2,
+      "pss_mb": 295.3,
+      "procs": 2
+    },
+    {
+      "t": 6.2,
+      "pss_mb": 289.5,
+      "procs": 2
+    },
+    {
+      "t": 7.2,
+      "pss_mb": 289.4,
+      "procs": 2
+    },
+    {
+      "t": 8.3,
+      "pss_mb": 289.5,
+      "procs": 2
+    },
+    {
+      "t": 9.3,
+      "pss_mb": 305.2,
+      "procs": 2
+    },
+    {
+      "t": 10.3,
+      "pss_mb": 298.2,
+      "procs": 2
+    },
+    {
+      "t": 11.4,
+      "pss_mb": 298.2,
+      "procs": 2
+    }
+  ],
+  "mode": "gw",
+  "tokens": {
+    "input": 6,
+    "cache_write": 27715,
+    "cache_read": 123688,
+    "output": 2139,
+    "tool_calls": 1
+  },
+  "cost_usd": 0.005078,
+  "log": "a9966af6-290b-458d-9216-c4abd2b51225.jsonl",
+  "cost_model": {
+    "input": 0.1,
+    "cache_write": 0.1,
+    "cache_read": 0.01,
+    "output": 0.5
+  }
+}

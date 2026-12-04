@@ -57,6 +57,7 @@ async function check(manual) {
   if (settings.paused && !manual) return 0;
   const ids = pick(tabs, kept, settings, await chrome.system.memory.getInfo(), now, manual);
   const guarded = await chrome.permissions.contains(SITE_ACCESS);
+  if (settings.requireProtection && !guarded) return 0;
   let count = 0;
   for (const id of ids) {
     try {
@@ -83,11 +84,28 @@ function run(manual = false) {
   return result;
 }
 
+async function publishStats() {
+  if (!await chrome.permissions.contains({ permissions: ['nativeMessaging'] })) return false;
+  const tabs = await chrome.tabs.query({});
+  const reply = await chrome.runtime.sendNativeMessage('com.agentlean.browser_stats', {
+    total: tabs.length, asleep: tabs.filter((tab) => tab.discarded).length,
+  });
+  return reply?.ok === true;
+}
+
+const publishQuietly = () => publishStats().catch(() => {});
 chrome.alarms.get(ALARM).then((alarm) => alarm || chrome.alarms.create(ALARM, { periodInMinutes: 1 }));
-chrome.alarms.onAlarm.addListener(() => run());
+chrome.alarms.onAlarm.addListener(() => run().then(publishQuietly, () => {}));
 chrome.runtime.onMessage.addListener((message, sender, reply) => {
+  if (message === 'publishStats') {
+    publishStats().then((ok) => reply({ ok }), () => reply({ ok: false }));
+    return true;
+  }
   if (message !== 'sleepOthers') return false;
-  run(true).then((count) => reply({ count }), (error) => reply({ error: error.message }));
+  run(true).then((count) => {
+    reply({ count });
+    return publishQuietly();
+  }, (error) => reply({ error: error.message }));
   return true; // reply comes later
 });
 const guard = () => syncGuard().catch((error) => console.error(error));

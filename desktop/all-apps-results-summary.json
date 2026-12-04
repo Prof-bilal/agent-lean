@@ -1,0 +1,450 @@
+{
+ "apps": {
+  "chromium": {
+   "untrimmed_mb": 719,
+   "idle": {
+    "after_mb": 700,
+    "back_mb": 654,
+    "return_stall_ms": 0,
+    "refaults": 3,
+    "trim_s": 0.0,
+    "runs": 2
+   },
+   "trim": {
+    "after_mb": 386,
+    "back_mb": 408,
+    "return_stall_ms": 0,
+    "refaults": 9192,
+    "trim_s": 8.4,
+    "runs": 2
+   },
+   "deep": {
+    "after_mb": 393,
+    "back_mb": 422,
+    "return_stall_ms": 0,
+    "refaults": 11916,
+    "trim_s": 8.6,
+    "runs": 2
+   }
+  },
+  "firefox": {
+   "untrimmed_mb": 1005,
+   "idle": {
+    "after_mb": 998,
+    "back_mb": 989,
+    "return_stall_ms": 0,
+    "refaults": 906,
+    "trim_s": 0.0,
+    "runs": 2
+   },
+   "trim": {
+    "after_mb": 505,
+    "back_mb": 546,
+    "return_stall_ms": 14,
+    "refaults": 13448,
+    "trim_s": 11.1,
+    "runs": 2
+   },
+   "deep": {
+    "after_mb": 495,
+    "back_mb": 525,
+    "return_stall_ms": 0,
+    "refaults": 11178,
+    "trim_s": 10.2,
+    "runs": 2
+   }
+  },
+  "vscode": {
+   "untrimmed_mb": 820,
+   "idle": {
+    "after_mb": 814,
+    "back_mb": 804,
+    "return_stall_ms": 0,
+    "refaults": 539,
+    "trim_s": 0.0,
+    "runs": 2
+   },
+   "trim": {
+    "after_mb": 371,
+    "back_mb": 395,
+    "return_stall_ms": 0,
+    "refaults": 6874,
+    "trim_s": 7.3,
+    "runs": 2
+   },
+   "deep": {
+    "after_mb": 409,
+    "back_mb": 421,
+    "return_stall_ms": 0,
+    "refaults": 5364,
+    "trim_s": 8.6,
+    "runs": 2
+   }
+  },
+  "antigravity": {
+   "untrimmed_mb": 657,
+   "idle": {
+    "after_mb": 656,
+    "back_mb": 656,
+    "return_stall_ms": 0,
+    "refaults": 0,
+    "trim_s": 0.0,
+    "runs": 2
+   },
+   "trim": {
+    "after_mb": 327,
+    "back_mb": 331,
+    "return_stall_ms": 9,
+    "refaults": 2351,
+    "trim_s": 4.2,
+    "runs": 2
+   },
+   "deep": {
+    "after_mb": 364,
+    "back_mb": 366,
+    "return_stall_ms": 0,
+    "refaults": 697,
+    "trim_s": 4.9,
+    "runs": 2
+   }
+  },
+  "claude-desktop": {
+   "untrimmed_mb": 507,
+   "idle": {
+    "after_mb": 503,
+    "back_mb": 504,
+    "return_stall_ms": 0,
+    "refaults": 0,
+    "trim_s": 0.0,
+    "runs": 2
+   },
+   "trim": {
+    "after_mb": 285,
+    "back_mb": 301,
+    "return_stall_ms": 0,
+    "refaults": 5536,
+    "trim_s": 4.8,
+    "runs": 2
+   },
+   "deep": {
+    "after_mb": 307,
+    "back_mb": 331,
+    "return_stall_ms": 0,
+    "refaults": 7918,
+    "trim_s": 5.4,
+    "runs": 2
+   }
+  },
+  "t3code": {
+   "untrimmed_mb": 669,
+   "idle": {
+    "after_mb": 666,
+    "back_mb": 667,
+    "return_stall_ms": 0,
+    "refaults": 0,
+    "trim_s": 0.0,
+    "runs": 2
+   },
+   "trim": {
+    "after_mb": 374,
+    "back_mb": 400,
+    "return_stall_ms": 5,
+    "refaults": 4374,
+    "trim_s": 7.0,
+    "runs": 2
+   },
+   "deep": {
+    "after_mb": 391,
+    "back_mb": 405,
+    "return_stall_ms": 0,
+    "refaults": 4449,
+    "trim_s": 7.5,
+    "runs": 2
+   }
+  },
+  "libreoffice": {
+   "untrimmed_mb": 268,
+   "idle": {
+    "after_mb": 268,
+    "back_mb": 273,
+    "return_stall_ms": 0,
+    "refaults": 0,
+    "trim_s": 0.0,
+    "runs": 2
+   },
+   "trim": {
+    "after_mb": 94,
+    "back_mb": 95,
+    "return_stall_ms": 4,
+    "refaults": 368,
+    "trim_s": 0.7,
+    "runs": 2
+   },
+   "deep": {
+    "after_mb": 95,
+    "back_mb": 96,
+    "return_stall_ms": 0,
+    "refaults": 362,
+    "trim_s": 0.8,
+    "runs": 2
+   }
+  },
+  "nautilus": {
+   "untrimmed_mb": 116,
+   "idle": {
+    "after_mb": 116,
+    "back_mb": 116,
+    "return_stall_ms": 0,
+    "refaults": 0,
+    "trim_s": 0.0,
+    "runs": 2
+   },
+   "trim": {
+    "after_mb": 53,
+    "back_mb": 66,
+    "return_stall_ms": 30,
+    "refaults": 3344,
+    "trim_s": 0.7,
+    "runs": 2
+   },
+   "deep": {
+    "after_mb": 70,
+    "back_mb": 77,
+    "return_stall_ms": 0,
+    "refaults": 2815,
+    "trim_s": 0.7,
+    "runs": 2
+   }
+  },
+  "omawrite": {
+   "untrimmed_mb": 153,
+   "idle": {
+    "after_mb": 153,
+    "back_mb": 153,
+    "return_stall_ms": 0,
+    "refaults": 0,
+    "trim_s": 0.0,
+    "runs": 2
+   },
+   "trim": {
+    "after_mb": 122,
+    "back_mb": 137,
+    "return_stall_ms": 0,
+    "refaults": 5301,
+    "trim_s": 1.3,
+    "runs": 2
+   },
+   "deep": {
+    "after_mb": 123,
+    "back_mb": 138,
+    "return_stall_ms": 0,
+    "refaults": 5342,
+    "trim_s": 3.0,
+    "runs": 2
+   }
+  },
+  "papers": {
+   "untrimmed_mb": 121,
+   "idle": {
+    "after_mb": 121,
+    "back_mb": 121,
+    "return_stall_ms": 0,
+    "refaults": 0,
+    "trim_s": 0.0,
+    "runs": 2
+   },
+   "trim": {
+    "after_mb": 73,
+    "back_mb": 98,
+    "return_stall_ms": 99,
+    "refaults": 9606,
+    "trim_s": 0.7,
+    "runs": 2
+   },
+   "deep": {
+    "after_mb": 74,
+    "back_mb": 99,
+    "return_stall_ms": 81,
+    "refaults": 9428,
+    "trim_s": 0.7,
+    "runs": 2
+   }
+  },
+  "claude-code": {
+   "untrimmed_mb": 183,
+   "idle": {
+    "after_mb": 183,
+    "back_mb": 187,
+    "return_stall_ms": 0,
+    "refaults": 0,
+    "trim_s": 0.0,
+    "runs": 2
+   },
+   "trim": {
+    "after_mb": 94,
+    "back_mb": 131,
+    "return_stall_ms": 0,
+    "refaults": 7039,
+    "trim_s": 1.1,
+    "runs": 2
+   },
+   "deep": {
+    "after_mb": 122,
+    "back_mb": 146,
+    "return_stall_ms": 0,
+    "refaults": 7998,
+    "trim_s": 1.1,
+    "runs": 2
+   }
+  },
+  "codex": {
+   "untrimmed_mb": 123,
+   "idle": {
+    "after_mb": 123,
+    "back_mb": 124,
+    "return_stall_ms": 0,
+    "refaults": 0,
+    "trim_s": 0.0,
+    "runs": 2
+   },
+   "trim": {
+    "after_mb": 93,
+    "back_mb": 96,
+    "return_stall_ms": 14,
+    "refaults": 2280,
+    "trim_s": 1.2,
+    "runs": 2
+   },
+   "deep": {
+    "after_mb": 100,
+    "back_mb": 102,
+    "return_stall_ms": 4,
+    "refaults": 731,
+    "trim_s": 1.2,
+    "runs": 2
+   }
+  },
+  "opencode": {
+   "untrimmed_mb": 395,
+   "idle": {
+    "after_mb": 393,
+    "back_mb": 394,
+    "return_stall_ms": 0,
+    "refaults": 0,
+    "trim_s": 0.0,
+    "runs": 1
+   },
+   "trim": {
+    "after_mb": 250,
+    "back_mb": 268,
+    "return_stall_ms": 0,
+    "refaults": 6542,
+    "trim_s": 4.8,
+    "runs": 1
+   },
+   "deep": {
+    "after_mb": 269,
+    "back_mb": 291,
+    "return_stall_ms": 0,
+    "refaults": 7882,
+    "trim_s": 6.2,
+    "runs": 1
+   }
+  },
+  "copilot-cli": {
+   "untrimmed_mb": 453,
+   "idle": {
+    "after_mb": 453,
+    "back_mb": 453,
+    "return_stall_ms": 0,
+    "refaults": 0,
+    "trim_s": 0.0,
+    "runs": 2
+   },
+   "trim": {
+    "after_mb": 173,
+    "back_mb": 183,
+    "return_stall_ms": 10,
+    "refaults": 3928,
+    "trim_s": 6.9,
+    "runs": 2
+   },
+   "deep": {
+    "after_mb": 202,
+    "back_mb": 204,
+    "return_stall_ms": 0,
+    "refaults": 759,
+    "trim_s": 7.1,
+    "runs": 2
+   }
+  },
+  "crush": {
+   "untrimmed_mb": 113,
+   "idle": {
+    "after_mb": 113,
+    "back_mb": 114,
+    "return_stall_ms": 0,
+    "refaults": 0,
+    "trim_s": 0.0,
+    "runs": 2
+   },
+   "trim": {
+    "after_mb": 75,
+    "back_mb": 79,
+    "return_stall_ms": 1,
+    "refaults": 1300,
+    "trim_s": 0.3,
+    "runs": 2
+   },
+   "deep": {
+    "after_mb": 90,
+    "back_mb": 97,
+    "return_stall_ms": 0,
+    "refaults": 1184,
+    "trim_s": 0.3,
+    "runs": 2
+   }
+  },
+  "cline": {
+   "untrimmed_mb": 420,
+   "idle": {
+    "after_mb": 420,
+    "back_mb": 422,
+    "return_stall_ms": 0,
+    "refaults": 0,
+    "trim_s": 0.0,
+    "runs": 2
+   },
+   "trim": {
+    "after_mb": 240,
+    "back_mb": 253,
+    "return_stall_ms": 1,
+    "refaults": 4146,
+    "trim_s": 3.3,
+    "runs": 2
+   },
+   "deep": {
+    "after_mb": 247,
+    "back_mb": 260,
+    "return_stall_ms": 0,
+    "refaults": 4420,
+    "trim_s": 3.4,
+    "runs": 2
+   }
+  }
+ },
+ "totals": {
+  "trim": {
+   "apps": 16,
+   "untrimmed_mb": 6722,
+   "saved_after_pct": 47.7,
+   "saved_back_pct": 43.7
+  },
+  "deep": {
+   "apps": 16,
+   "untrimmed_mb": 6722,
+   "saved_after_pct": 44.2,
+   "saved_back_pct": 40.8
+  }
+ }
+}

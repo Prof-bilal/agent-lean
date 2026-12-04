@@ -1,0 +1,143 @@
+{
+  "agent": "claude",
+  "task": "question",
+  "run": 2,
+  "exit": 0,
+  "seconds": 23.9,
+  "peak_mb": 338.4,
+  "median_mb": 321.4,
+  "mb_minutes": 109.1,
+  "samples": [
+    {
+      "t": 0.0,
+      "pss_mb": 0.0,
+      "procs": 1
+    },
+    {
+      "t": 1.1,
+      "pss_mb": 162.1,
+      "procs": 1
+    },
+    {
+      "t": 2.1,
+      "pss_mb": 155.6,
+      "procs": 1
+    },
+    {
+      "t": 3.1,
+      "pss_mb": 153.0,
+      "procs": 1
+    },
+    {
+      "t": 4.2,
+      "pss_mb": 225.6,
+      "procs": 2
+    },
+    {
+      "t": 5.2,
+      "pss_mb": 338.4,
+      "procs": 3
+    },
+    {
+      "t": 6.3,
+      "pss_mb": 311.0,
+      "procs": 2
+    },
+    {
+      "t": 7.3,
+      "pss_mb": 328.6,
+      "procs": 2
+    },
+    {
+      "t": 8.3,
+      "pss_mb": 306.6,
+      "procs": 2
+    },
+    {
+      "t": 9.4,
+      "pss_mb": 322.6,
+      "procs": 3
+    },
+    {
+      "t": 10.4,
+      "pss_mb": 323.2,
+      "procs": 3
+    },
+    {
+      "t": 11.5,
+      "pss_mb": 320.7,
+      "procs": 3
+    },
+    {
+      "t": 12.5,
+      "pss_mb": 320.7,
+      "procs": 3
+    },
+    {
+      "t": 13.5,
+      "pss_mb": 330.9,
+      "procs": 6
+    },
+    {
+      "t": 14.6,
+      "pss_mb": 321.4,
+      "procs": 2
+    },
+    {
+      "t": 15.6,
+      "pss_mb": 318.8,
+      "procs": 2
+    },
+    {
+      "t": 16.7,
+      "pss_mb": 324.5,
+      "procs": 2
+    },
+    {
+      "t": 17.7,
+      "pss_mb": 321.1,
+      "procs": 2
+    },
+    {
+      "t": 18.8,
+      "pss_mb": 331.2,
+      "procs": 2
+    },
+    {
+      "t": 19.8,
+      "pss_mb": 328.9,
+      "procs": 2
+    },
+    {
+      "t": 20.8,
+      "pss_mb": 332.0,
+      "procs": 2
+    },
+    {
+      "t": 21.9,
+      "pss_mb": 332.1,
+      "procs": 2
+    },
+    {
+      "t": 22.9,
+      "pss_mb": 334.3,
+      "procs": 2
+    }
+  ],
+  "mode": "lean",
+  "tokens": {
+    "input": 16,
+    "cache_write": 71418,
+    "cache_read": 387594,
+    "output": 2708,
+    "tool_calls": 3
+  },
+  "cost_usd": 0.012373,
+  "log": "cb17d256-a6fb-4255-be90-99b04461f1c3.jsonl",
+  "cost_model": {
+    "input": 0.1,
+    "cache_write": 0.1,
+    "cache_read": 0.01,
+    "output": 0.5
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "agent": "codex",
+  "task": "survey",
+  "run": 1,
+  "exit": 0,
+  "seconds": 27.2,
+  "peak_mb": 353.4,
+  "median_mb": 350.6,
+  "mb_minutes": 142.3,
+  "samples": [
+    {
+      "t": 0.0,
+      "pss_mb": 33.0,
+      "procs": 1
+    },
+    {
+      "t": 1.1,
+      "pss_mb": 268.1,
+      "procs": 5
+    },
+    {
+      "t": 2.1,
+      "pss_mb": 348.8,
+      "procs": 3
+    },
+    {
+      "t": 3.2,
+      "pss_mb": 350.6,
+      "procs": 2
+    },
+    {
+      "t": 4.2,
+      "pss_mb": 351.0,
+      "procs": 2
+    },
+    {
+      "t": 5.3,
+      "pss_mb": 350.6,
+      "procs": 2
+    },
+    {
+      "t": 6.3,
+      "pss_mb": 350.6,
+      "procs": 2
+    },
+    {
+      "t": 7.4,
+      "pss_mb": 334.4,
+      "procs": 2
+    },
+    {
+      "t": 8.4,
+      "pss_mb": 333.2,
+      "procs": 2
+    },
+    {
+      "t": 9.4,
+      "pss_mb": 327.7,
+      "procs": 2
+    },
+    {
+      "t": 10.5,
+      "pss_mb": 353.4,
+      "procs": 3
+    },
+    {
+      "t": 11.5,
+      "pss_mb": 353.4,
+      "procs": 3
+    },
+    {
+      "t": 12.6,
+      "pss_mb": 353.4,
+      "procs": 3
+    },
+    {
+      "t": 13.6,
+      "pss_mb": 353.4,
+      "procs": 3
+    },
+    {
+      "t": 14.7,
+      "pss_mb": 353.4,
+      "procs": 3
+    },
+    {
+      "t": 15.7,
+      "pss_mb": 351.0,
+      "procs": 3
+    },
+    {
+      "t": 16.8,
+      "pss_mb": 351.4,
+      "procs": 3
+    },
+    {
+      "t": 17.8,
+      "pss_mb": 351.4,
+      "procs": 3
+    },
+    {
+      "t": 18.8,
+      "pss_mb": 351.4,
+      "procs": 3
+    },
+    {
+      "t": 19.9,
+      "pss_mb": 350.7,
+      "procs": 3
+    },
+    {
+      "t": 20.9,
+      "pss_mb": 350.1,
+      "procs": 3
+    },
+    {
+      "t": 22.0,
+      "pss_mb": 350.2,
+      "procs": 3
+    },
+    {
+      "t": 23.0,
+      "pss_mb": 348.5,
+      "procs": 3
+    },
+    {
+      "t": 24.1,
+      "pss_mb": 348.5,
+      "procs": 3
+    },
+    {
+      "t": 25.1,
+      "pss_mb": 285.2,
+      "procs": 1
+    },
+    {
+      "t": 26.1,
+      "pss_mb": 284.6,
+      "procs": 1
+    }
+  ],
+  "mode": "lean",
+  "tokens": {
+    "input": 10216,
+    "cache_read": 47872,
+    "output": 882,
+    "tool_calls": 0
+  },
+  "cost_usd": 0.004059,
+  "log": "rollout-2026-11-29T13-29-48-01a2266c-b44d-72d1-8f91-bec3e50abaf6.jsonl",
+  "cost_model": {
+    "input": 0.2,
+    "cache_read": 0.02,
+    "output": 1.2
+  }
+}

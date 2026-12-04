@@ -1,0 +1,123 @@
+{
+  "agent": "claude",
+  "task": "survey",
+  "run": 2,
+  "exit": 0,
+  "seconds": 19.7,
+  "peak_mb": 229.6,
+  "median_mb": 215.8,
+  "mb_minutes": 62.2,
+  "samples": [
+    {
+      "t": 0.0,
+      "pss_mb": 31.6,
+      "procs": 1
+    },
+    {
+      "t": 1.1,
+      "pss_mb": 148.9,
+      "procs": 1
+    },
+    {
+      "t": 2.1,
+      "pss_mb": 141.2,
+      "procs": 1
+    },
+    {
+      "t": 3.1,
+      "pss_mb": 139.3,
+      "procs": 1
+    },
+    {
+      "t": 4.2,
+      "pss_mb": 197.4,
+      "procs": 1
+    },
+    {
+      "t": 5.2,
+      "pss_mb": 198.1,
+      "procs": 1
+    },
+    {
+      "t": 6.3,
+      "pss_mb": 216.8,
+      "procs": 1
+    },
+    {
+      "t": 7.3,
+      "pss_mb": 214.3,
+      "procs": 1
+    },
+    {
+      "t": 8.3,
+      "pss_mb": 212.1,
+      "procs": 1
+    },
+    {
+      "t": 9.4,
+      "pss_mb": 213.1,
+      "procs": 1
+    },
+    {
+      "t": 10.4,
+      "pss_mb": 216.7,
+      "procs": 1
+    },
+    {
+      "t": 11.4,
+      "pss_mb": 215.8,
+      "procs": 1
+    },
+    {
+      "t": 12.5,
+      "pss_mb": 223.3,
+      "procs": 1
+    },
+    {
+      "t": 13.5,
+      "pss_mb": 225.4,
+      "procs": 1
+    },
+    {
+      "t": 14.5,
+      "pss_mb": 224.8,
+      "procs": 1
+    },
+    {
+      "t": 15.6,
+      "pss_mb": 226.9,
+      "procs": 1
+    },
+    {
+      "t": 16.6,
+      "pss_mb": 229.6,
+      "procs": 1
+    },
+    {
+      "t": 17.7,
+      "pss_mb": 228.4,
+      "procs": 1
+    },
+    {
+      "t": 18.7,
+      "pss_mb": 226.6,
+      "procs": 1
+    }
+  ],
+  "mode": "bare",
+  "tokens": {
+    "input": 16,
+    "cache_write": 25551,
+    "cache_read": 325522,
+    "output": 2628,
+    "tool_calls": 5
+  },
+  "cost_usd": 0.007126,
+  "log": "61b0572b-240e-416f-bf12-c40899d7536a.jsonl",
+  "cost_model": {
+    "input": 0.1,
+    "cache_write": 0.1,
+    "cache_read": 0.01,
+    "output": 0.5
+  }
+}

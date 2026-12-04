@@ -1,6 +1,7 @@
 // Which tabs to put to sleep. No browser calls here, so it can be tested with node.
 export const DEFAULTS = {
   paused: false,
+  requireProtection: false,
   idleMinutes: 30,
   lowMemoryPercent: 15, // below this share of free memory, tabs sleep sooner
   lowMemoryIdleMinutes: 5,

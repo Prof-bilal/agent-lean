@@ -1,0 +1,133 @@
+{
+  "agent": "claude",
+  "task": "question",
+  "run": 3,
+  "exit": 0,
+  "seconds": 21.9,
+  "peak_mb": 335.7,
+  "median_mb": 325.6,
+  "mb_minutes": 100.1,
+  "samples": [
+    {
+      "t": 0.0,
+      "pss_mb": 31.8,
+      "procs": 1
+    },
+    {
+      "t": 1.1,
+      "pss_mb": 161.7,
+      "procs": 1
+    },
+    {
+      "t": 2.1,
+      "pss_mb": 154.5,
+      "procs": 1
+    },
+    {
+      "t": 3.1,
+      "pss_mb": 151.9,
+      "procs": 1
+    },
+    {
+      "t": 4.2,
+      "pss_mb": 288.2,
+      "procs": 5
+    },
+    {
+      "t": 5.2,
+      "pss_mb": 333.8,
+      "procs": 3
+    },
+    {
+      "t": 6.3,
+      "pss_mb": 327.1,
+      "procs": 2
+    },
+    {
+      "t": 7.3,
+      "pss_mb": 310.1,
+      "procs": 2
+    },
+    {
+      "t": 8.4,
+      "pss_mb": 309.0,
+      "procs": 2
+    },
+    {
+      "t": 9.4,
+      "pss_mb": 309.7,
+      "procs": 2
+    },
+    {
+      "t": 10.5,
+      "pss_mb": 325.6,
+      "procs": 2
+    },
+    {
+      "t": 11.5,
+      "pss_mb": 322.8,
+      "procs": 2
+    },
+    {
+      "t": 12.5,
+      "pss_mb": 327.2,
+      "procs": 2
+    },
+    {
+      "t": 13.6,
+      "pss_mb": 326.1,
+      "procs": 2
+    },
+    {
+      "t": 14.6,
+      "pss_mb": 324.3,
+      "procs": 2
+    },
+    {
+      "t": 15.7,
+      "pss_mb": 335.0,
+      "procs": 2
+    },
+    {
+      "t": 16.7,
+      "pss_mb": 334.0,
+      "procs": 2
+    },
+    {
+      "t": 17.7,
+      "pss_mb": 334.1,
+      "procs": 2
+    },
+    {
+      "t": 18.8,
+      "pss_mb": 335.7,
+      "procs": 2
+    },
+    {
+      "t": 19.8,
+      "pss_mb": 335.6,
+      "procs": 2
+    },
+    {
+      "t": 20.9,
+      "pss_mb": 326.1,
+      "procs": 1
+    }
+  ],
+  "mode": "lean",
+  "tokens": {
+    "input": 16,
+    "cache_write": 71850,
+    "cache_read": 383364,
+    "output": 2916,
+    "tool_calls": 3
+  },
+  "cost_usd": 0.012478,
+  "log": "5c852d90-84e2-4806-8116-fff79d897f6a.jsonl",
+  "cost_model": {
+    "input": 0.1,
+    "cache_write": 0.1,
+    "cache_read": 0.01,
+    "output": 0.5
+  }
+}
